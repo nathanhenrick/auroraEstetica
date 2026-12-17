@@ -2,6 +2,8 @@ const apiBaseUrl = process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:800
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export default defineNuxtConfig({
+  // O botão do DevTools entra no fim da página e cria 24px de rolagem em desenvolvimento.
+  devtools: { enabled: false },
   compatibilityDate: '2026-12-01',
   modules: ['@pinia/nuxt', '@nuxt/image', '@nuxt/fonts', '@nuxt/a11y'],
   css: ['~/assets/scss/container.scss', '~/assets/css/main.css'],
