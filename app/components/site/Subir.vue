@@ -38,7 +38,7 @@ function subir() {
   align-items: center;
   justify-content: center;
   /* Contorno na própria borda: em box-shadow o anel saía fino e mais grosso de um lado. */
-  border: 2px solid #030203;
+  border: 2px solid #fff;
   box-shadow: none;
   transition:
     opacity 0.5s cubic-bezier(0.6, 0, 0.2, 1),
