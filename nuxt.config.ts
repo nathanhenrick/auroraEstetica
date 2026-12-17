@@ -1,5 +1,10 @@
 const apiBaseUrl = process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1'
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+// Na Vercel sem o endereço da API, o painel vira demonstração (app/utils/admin-demo.ts).
+// Ao cadastrar NUXT_PUBLIC_API_BASE_URL lá e publicar de novo, volta o painel de verdade.
+const demoAdmin = process.env.NUXT_PUBLIC_DEMO_ADMIN
+  ? process.env.NUXT_PUBLIC_DEMO_ADMIN === 'true'
+  : !!process.env.VERCEL && !process.env.NUXT_PUBLIC_API_BASE_URL
 
 export default defineNuxtConfig({
   // O botão do DevTools entra no fim da página e cria 24px de rolagem em desenvolvimento.
@@ -17,7 +22,7 @@ export default defineNuxtConfig({
   },
   components: [{ path: '~/components', pathPrefix: true }],
   runtimeConfig: {
-    public: { apiBaseUrl, siteUrl },
+    public: { apiBaseUrl, siteUrl, demoAdmin },
   },
   app: {
     head: {

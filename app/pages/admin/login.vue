@@ -4,6 +4,7 @@ definePageMeta({ layout: false })
 useHead({ title: 'Clínica Arte Estética | Entrar', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 
 const auth = useAuthStore()
+const demo = useRuntimeConfig().public.demoAdmin
 const email = ref('')
 const senha = ref('')
 const erro = ref('')
@@ -52,7 +53,8 @@ async function entrar() {
         <div class="topo-form">
           <NuxtLink to="/" class="logo" aria-label="Clínica Arte Estética, ir para a página inicial"><SiteLogoEscrita /></NuxtLink>
           <h1>Bom te ver <i>de novo</i></h1>
-          <p>Acesse o painel da Clínica Arte Estética.</p>
+          <p v-if="demo">Demonstração: entre com qualquer e-mail e senha. Nada é salvo de verdade.</p>
+          <p v-else>Acesse o painel da Clínica Arte Estética.</p>
         </div>
 
         <form novalidate @submit.prevent="entrar">

@@ -7,6 +7,7 @@ useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 
 const rota = useRoute()
 const aberto = ref(false)
+const demo = useRuntimeConfig().public.demoAdmin
 
 watch(() => rota.fullPath, () => (aberto.value = false))
 </script>
@@ -27,6 +28,7 @@ watch(() => rota.fullPath, () => (aberto.value = false))
     <AdminMenu :aberto="aberto" @fechar="aberto = false" />
 
     <main class="conteudo">
+      <p v-if="demo" class="demo">Demonstração: você pode criar, editar e excluir à vontade. Nada é salvo de verdade nem muda o site.</p>
       <slot />
     </main>
   </div>
@@ -109,5 +111,18 @@ watch(() => rota.fullPath, () => (aberto.value = false))
     margin-left: var(--largura-menu);
     padding: 72px 32px 48px;
   }
+}
+
+.demo {
+  max-width: 1100px;
+  margin: 0 auto 18px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #f8c7d8;
+  color: #030203;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
 }
 </style>
