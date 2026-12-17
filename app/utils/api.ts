@@ -5,6 +5,13 @@ const cache = new Map<string, { ate: number; dados: Promise<unknown> }>()
 
 async function buscar<T>(rota: string): Promise<T> {
   const { apiBaseUrl } = useRuntimeConfig().public
+  // Site publicado sem API configurada: chamar localhost do navegador do visitante faz o
+  // Chrome pedir permissão para acessar o dispositivo dele. Cai direto no conteúdo padrão.
+  const eLocal = (host: string) => ['localhost', '127.0.0.1', '[::1]'].includes(host)
+  if (import.meta.client && eLocal(new URL(apiBaseUrl).hostname) && !eLocal(location.hostname)) {
+    throw new Error('API não configurada')
+  }
+
   const resposta = await $fetch<{ data?: T | null } | undefined>(`${apiBaseUrl}${rota}`, {
     timeout: 4000,
     retry: 0,
