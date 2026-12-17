@@ -445,3 +445,21 @@ html:has(.ae) {
     animation: none;
   }
 }
+
+/* Links sublinhados: a linha desce no hover; no bloco magenta do contato a cor também muda. */
+.ae :is(.link-linha, .arroba, .numero) {
+  transition:
+    color 0.5s cubic-bezier(0.6, 0, 0.2, 1),
+    text-underline-offset 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .ae .link-linha:hover,
+  .ae .arroba.arroba:hover {
+    text-underline-offset: 11px;
+  }
+
+  .ae :is(.arroba, .numero):hover {
+    color: #f18aac;
+  }
+}
