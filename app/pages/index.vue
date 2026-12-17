@@ -27,7 +27,7 @@ useSeo('Início', () => textos.dados.hero_texto)
         <SiteFoto class="img desenha-foto" :src="textos.dados.hero_foto_url" ilustrativa="/design/retrato.jpg" alt="retrato" prioridade sizes="300px md:450px" />
         <img class="ramo" src="/design/ramo-claro.svg" alt="" width="250" height="168">
       </div>
-      <div class="chamada-hero">
+      <div class="chamada-hero sobe-em-fila">
         <h1>{{ titulo.normal }} <i>{{ titulo.italico }}</i></h1>
         <p>{{ textos.dados.hero_texto }}</p>
         <div class="botao-cidade">

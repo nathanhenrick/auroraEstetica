@@ -440,8 +440,28 @@ html:has(.ae) {
   }
 }
 
+/* O texto do topo da home sobe em fila ao abrir a página: na primeira carga o plugin de animações o pula. */
+.ae .sobe-em-fila > * {
+  animation: sobe-em-fila 0.75s cubic-bezier(0.6, 0, 0.2, 1) 0.2s backwards;
+}
+
+.ae .sobe-em-fila > :nth-child(2) {
+  animation-delay: 0.31s;
+}
+
+.ae .sobe-em-fila > :nth-child(3) {
+  animation-delay: 0.42s;
+}
+
+@keyframes sobe-em-fila {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ae .desenha-foto {
+  .ae :is(.desenha-foto, .sobe-em-fila > *) {
     animation: none;
   }
 }
