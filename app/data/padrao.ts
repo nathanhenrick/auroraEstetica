@@ -65,9 +65,15 @@ export const textosPadrao: TextosSite = {
   hero_foto_url: null,
   sobre_titulo: 'Sobre a Clínica Arte Estética',
   sobre_descricao:
-    'A Clínica Arte Estética trabalha com harmonização facial e procedimentos estéticos em Umuarama há mais de 15 anos.',
+    '<p>A Clínica Arte Estética trabalha com harmonização facial e procedimentos estéticos em Umuarama há mais de 15 anos.</p>',
+  sobre_h1: 'Naturalidade <em>e Segurança</em>',
+  sobre_historia_titulo: 'Uma história de <em>mais de 15 anos</em>',
+  sobre_historia_texto:
+    '<p>A Clínica Arte Estética atende em Umuarama, na Zona IV, com harmonização facial e procedimentos estéticos. São mais de 15 anos de trabalho, com naturalidade e segurança em cada detalhe.</p>',
+  sobre_atende_titulo: 'Quem <em>atende</em>',
+  sobre_atende_nome: 'Dra. Artemizia',
   quem_somos:
-    'Harmonização facial, botox, preenchimentos, rinomodelação e bioestimulador de colágeno, em Umuarama. A conversa começa pelo WhatsApp e a indicação de cada procedimento é feita em avaliação.',
+    '<p>Harmonização facial, botox, preenchimentos, rinomodelação e bioestimulador de colágeno, em Umuarama. A conversa começa pelo WhatsApp e a indicação de cada procedimento é feita em avaliação.</p>',
   quem_somos_foto_url: null,
   quem_somos_foto_alt: '',
   o_que_fazemos: [],

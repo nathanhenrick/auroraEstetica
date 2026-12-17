@@ -17,6 +17,8 @@ export interface CampoFormulario {
   atual?: string
   /** Desenho do formulário: ícone dentro do campo, subtítulo do grupo e largura em telas grandes. */
   icone?: string
+  /** Botões do editor (tipo "editor"). Sem valor, o editor completo do blog. */
+  barra?: 'titulo' | 'texto'
   secao?: string
   largura?: 'inteira' | 'metade' | 'terco'
   /** Listas de título e texto (tipo "itens"): nome de cada item e limites. */

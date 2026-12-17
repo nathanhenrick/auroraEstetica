@@ -28,6 +28,11 @@ export interface TextosSite {
   hero_foto_url: string | null
   sobre_titulo: string
   sobre_descricao: string
+  sobre_h1: string
+  sobre_historia_titulo: string
+  sobre_historia_texto: string
+  sobre_atende_titulo: string
+  sobre_atende_nome: string
   quem_somos: string
   quem_somos_foto_url: string | null
   quem_somos_foto_alt: string

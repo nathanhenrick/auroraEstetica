@@ -3,7 +3,7 @@ import type Quill from 'quill'
 import 'quill/dist/quill.snow.css'
 
 /** Campo de texto formatado (Quill). As imagens sobem para a API; nada fica em base64. */
-const props = defineProps<{ id: string; rotuloId: string; descritoPor?: string }>()
+const props = defineProps<{ id: string; rotuloId: string; descritoPor?: string; barra?: 'titulo' | 'texto' }>()
 const valor = defineModel<string>({ default: '' })
 
 const area = ref<HTMLElement | null>(null)
@@ -40,18 +40,31 @@ onMounted(async () => {
   const { default: Editor } = await import('quill')
   if (!area.value) return
 
+  const conjuntos = {
+    titulo: { formats: ['bold', 'italic', 'underline'], botoes: [['bold', 'italic', 'underline'], ['clean']] },
+    texto: {
+      formats: ['bold', 'italic', 'underline', 'strike', 'list', 'link'],
+      botoes: [['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['link', 'clean']],
+    },
+    completa: {
+      formats: ['header', 'bold', 'italic', 'underline', 'strike', 'blockquote', 'list', 'link', 'image'],
+      botoes: [
+        [{ header: [2, 3, false] }],
+        ['bold', 'italic', 'underline'],
+        [{ list: 'ordered' }, { list: 'bullet' }, 'blockquote'],
+        ['link', 'image', 'clean'],
+      ],
+    },
+  }
+  const conjunto = conjuntos[props.barra ?? 'completa']
+
   editor = new Editor(area.value, {
     theme: 'snow',
     // Mesma lista do que a API deixa passar.
-    formats: ['header', 'bold', 'italic', 'underline', 'strike', 'blockquote', 'list', 'link', 'image'],
+    formats: conjunto.formats,
     modules: {
       toolbar: {
-        container: [
-          [{ header: [2, 3, false] }],
-          ['bold', 'italic', 'underline'],
-          [{ list: 'ordered' }, { list: 'bullet' }, 'blockquote'],
-          ['link', 'image', 'clean'],
-        ],
+        container: conjunto.botoes,
         handlers: { image: escolherImagem },
       },
       // Imagem arrastada ou colada também sobe.
@@ -74,7 +87,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="editor">
+  <div class="editor" :class="{ curto: barra }">
     <div ref="area" />
     <p v-if="enviando" role="status">Enviando imagem…</p>
   </div>
@@ -96,6 +109,10 @@ onMounted(async () => {
 
 .editor :deep(.ql-editor) {
   min-height: 280px;
+}
+
+.editor.curto :deep(.ql-editor) {
+  min-height: 72px;
 }
 
 .editor :deep(.ql-editor img) {

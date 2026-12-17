@@ -463,3 +463,50 @@ html:has(.ae) {
     color: #f18aac;
   }
 }
+
+/* Texto vindo do editor do painel (v-html): negrito, itálico e listas no estilo do site. */
+.ae .rico > * + * {
+  margin-top: 0.9em;
+}
+
+.ae .rico strong {
+  font-weight: 700;
+}
+
+.ae .rico em {
+  font-family: var(--serifa);
+  font-style: italic;
+  font-size: 1.08em;
+  color: #a7075d;
+}
+
+.ae :is(.tx-m, .tx-d, .tx-k, .tx-s) .rico em {
+  color: #f8c7d8;
+}
+
+.ae .rico u,
+.ae .rico a {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.ae .rico a {
+  color: inherit;
+  text-decoration-line: underline;
+}
+
+.ae .rico :is(ul, ol) {
+  padding-left: 1.3em;
+}
+
+.ae .rico ul {
+  list-style: disc;
+}
+
+.ae .rico ol {
+  list-style: decimal;
+}
+
+.ae .rico li + li {
+  margin-top: 0.4em;
+}

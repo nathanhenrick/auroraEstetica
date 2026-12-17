@@ -40,6 +40,7 @@ const tipoEntrada = computed(
         v-model="valor"
         :rotulo-id="`${id}-rotulo`"
         :descrito-por="descricao"
+        :barra="campo.barra"
       />
       <textarea
         v-else-if="campo.tipo === 'area' || campo.tipo === 'linhas'"
