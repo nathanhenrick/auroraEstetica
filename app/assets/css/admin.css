@@ -1,0 +1,125 @@
+/* Painel no mesmo desenho do painel do Akasha Mística, com as cores da Clínica Arte Estética.
+   Tudo preso em .painel: este arquivo continua carregado depois de voltar ao site. */
+html:has(.painel) {
+  background: #fff;
+}
+
+.painel {
+  min-height: 100vh;
+  background: #fff;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+}
+
+.painel h1,
+.painel h2 {
+  font-family: inherit;
+}
+
+/* Cartão */
+.painel-cartao {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 16px;
+}
+
+/* Botões */
+.painel-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 4px 18px;
+  border: 1px solid var(--roxo);
+  border-radius: 8px;
+  background: var(--roxo);
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    translate 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.painel-botao--contorno {
+  background: transparent;
+  color: var(--roxo);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .painel-botao:hover:not(:disabled) {
+    translate: 0 -2px;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.painel-botao:disabled {
+  border-color: #b5b5b5;
+  background: #e6e6e6;
+  color: #595959;
+  cursor: not-allowed;
+}
+
+/* Etiquetas Sim / Não */
+.painel .etiqueta {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.painel .etiqueta--sim {
+  background: #d4edda;
+  color: #155724;
+}
+
+.painel .etiqueta--nao {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Aviso de confirmação (fica fora de .painel) */
+.swal2-popup.painel-alerta {
+  overflow: hidden;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.painel-alerta .swal2-title {
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.painel-alerta .swal2-actions {
+  flex-direction: row-reverse;
+  gap: 8px;
+}
+
+.painel-alerta .swal2-actions button {
+  padding: 6px 20px;
+  border: 1px solid var(--roxo);
+  border-radius: 6px;
+  background: var(--roxo);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    translate 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.painel-alerta .swal2-actions button.swal2-cancel {
+  background: transparent;
+  color: var(--roxo);
+}
+
+.painel-alerta .swal2-actions button:hover {
+  translate: 0 -1px;
+  box-shadow: 0 4px 10px rgba(125, 5, 69, 0.3);
+}

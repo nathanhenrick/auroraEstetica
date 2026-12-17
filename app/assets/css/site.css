@@ -1,0 +1,447 @@
+/* Site público (design V3). Tudo dentro de .ae, para não mexer no painel. */
+html:has(.ae) {
+  background: #030203;
+  scroll-padding-top: 130px;
+}
+
+.ae {
+  --magenta: #a7075d;
+  --vinho: #5c0333;
+  --preto: #030203;
+  --serifa: 'Bodoni Moda', 'Antic Didone', serif;
+  --texto: 'Manrope', sans-serif;
+  --foco: var(--magenta);
+  /* 1 px do desenho de 1280; encolhe junto com a tela abaixo disso. */
+  --u: min(1px, 0.078125vw);
+  --lado: 22px;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background-color: var(--preto);
+  color: var(--preto);
+  font-family: var(--texto);
+  font-weight: 500;
+}
+
+@media (min-width: 1000px) {
+  html:has(.ae) {
+    scroll-padding-top: 108px;
+  }
+
+  .ae {
+    --lado: 64px;
+  }
+}
+
+.ae > main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.ae > main:focus {
+  outline: none;
+}
+
+.ae > main > * {
+  flex: 1 0 auto;
+  overflow-x: clip;
+}
+
+.ae h1,
+.ae h2,
+.ae h3,
+.ae .serifa {
+  font-family: var(--serifa);
+  font-weight: 500;
+  font-variation-settings: 'opsz' 18;
+}
+
+.ae h1,
+.ae h2,
+.ae h3 {
+  overflow-wrap: break-word;
+}
+
+.ae a:focus-visible,
+.ae button:focus-visible,
+.ae summary:focus-visible,
+.ae [tabindex='0']:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* Texturas */
+.ae .tx-w,
+.ae .tx-mar {
+  background-color: #fff;
+  background-image: url('/design/grao-claro.svg');
+  color: var(--preto);
+}
+
+.ae .tx-m,
+.ae .tx-d {
+  --foco: #fff;
+  background-image:
+    url('/design/grao-escuro.svg'),
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 8%, rgba(255, 255, 255, 0.06) 28%, rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.1) 66%, rgba(255, 255, 255, 0.045) 84%, rgba(255, 255, 255, 0));
+  color: #fff;
+}
+
+.ae .tx-m {
+  background-color: var(--magenta);
+}
+
+.ae .tx-d {
+  background-color: var(--vinho);
+}
+
+.ae .tx-k {
+  --foco: #fff;
+  background-color: var(--preto);
+  background-image:
+    linear-gradient(112deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.075) 46%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(ellipse 60% 55% at 92% 0%, rgba(167, 7, 93, 0.28), rgba(167, 7, 93, 0) 70%);
+  color: #fff;
+}
+
+.ae .tx-s {
+  --foco: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 2;
+  background-color: var(--magenta);
+  background-image: linear-gradient(115deg, transparent 5%, rgba(255, 255, 255, 0.13) 22%, rgba(0, 0, 0, 0.14) 38%, rgba(255, 255, 255, 0.09) 56%, rgba(0, 0, 0, 0.16) 74%, rgba(255, 255, 255, 0.1) 92%);
+  color: #fff;
+}
+
+/* Ondas. .tx-s: em cima e embaixo. .tx-topo: só em cima (o que vem depois, o rodapé, fica reto). */
+.ae .tx-s,
+.ae .tx-topo {
+  --onda: 30px;
+  --onda-cima: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 28C240 2 480 2 720 24S1200 48 1440 18V48H0Z'/%3E%3C/svg%3E");
+  --onda-baixo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V20C1200 48 960 46 720 24S240 0 0 30Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--onda-cima), linear-gradient(#000, #000), var(--onda-baixo);
+  mask-image: var(--onda-cima), linear-gradient(#000, #000), var(--onda-baixo);
+  -webkit-mask-size: 100% var(--onda), 100% calc(100% - 2 * var(--onda) + 2px), 100% var(--onda);
+  mask-size: 100% var(--onda), 100% calc(100% - 2 * var(--onda) + 2px), 100% var(--onda);
+  -webkit-mask-position: left top, left calc(var(--onda) - 1px), left bottom;
+  mask-position: left top, left calc(var(--onda) - 1px), left bottom;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  margin-block: calc(-1 * var(--onda));
+}
+
+.ae .tx-topo.tx-topo {
+  position: relative;
+  z-index: 2;
+  -webkit-mask-image: var(--onda-cima), linear-gradient(#000, #000);
+  mask-image: var(--onda-cima), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% var(--onda), 100% calc(100% - var(--onda) + 1px);
+  mask-size: 100% var(--onda), 100% calc(100% - var(--onda) + 1px);
+  -webkit-mask-position: left top, left bottom;
+  mask-position: left top, left bottom;
+  margin-bottom: 0;
+}
+
+@media (min-width: 1000px) {
+  .ae .tx-s,
+  .ae .tx-topo {
+    --onda: 56px;
+  }
+}
+
+/* Botões em pílula, sobre o componente Botao. */
+.ae .pilula {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 56px;
+  padding: 10px 28px;
+  gap: 0;
+  white-space: normal;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--texto);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.ae .pilula--media {
+  min-height: 52px;
+  padding-inline: 26px;
+  font-size: 15px;
+}
+
+.ae .pilula--branca {
+  background: #fff;
+  border-color: #fff;
+  color: var(--vinho);
+}
+
+.ae .pilula--rosa {
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: #fff;
+}
+
+.ae .pilula--preta {
+  background: var(--preto);
+  border-color: var(--preto);
+  color: #fff;
+}
+
+.ae .pilula--linha {
+  background: transparent;
+  border-color: var(--preto);
+  color: var(--preto);
+}
+
+/* Hover dos botões: a cor abre em círculo de onde o cursor entrou (--x e --y vêm do plugin). */
+.ae :is(.pilula, .mais button) {
+  --tinta: var(--preto);
+  --tinta-texto: #fff;
+  position: relative;
+  isolation: isolate;
+  /* Estas transições valem na saída do hover: começam na hora. As da entrada estão no :hover. */
+  transition:
+    color 0.25s ease-out,
+    border-color 0.25s ease-out;
+}
+
+.ae .pilula:is(.pilula--preta, .pilula--linha) {
+  --tinta: var(--magenta);
+}
+
+.ae :is(.pilula, .mais button)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  /* -1px cobre a borda do botão: com overflow hidden o círculo pararia antes dela. */
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--tinta);
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.3s cubic-bezier(0, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .ae .pilula.pilula.efeito:hover {
+    translate: none;
+    box-shadow: none;
+  }
+
+  .ae :is(.pilula.pilula.efeito, .mais button):hover {
+    color: var(--tinta-texto);
+    border-color: var(--tinta);
+  }
+
+  /* Quando o círculo termina de abrir, o fundo vira a cor dele. Sem isso, a cor antiga
+     vaza pelo antialias da borda e aparece um fio claro em volta do botão. */
+  .ae :is(.pilula.pilula.pilula.efeito, .mais button):hover {
+    background-color: var(--tinta);
+    transition:
+      color 0.5s cubic-bezier(0.6, 0, 0.2, 1),
+      border-color 0.5s cubic-bezier(0.6, 0, 0.2, 1),
+      background-color 0s linear 0.55s;
+  }
+
+  .ae :is(.pilula, .mais button):hover::before {
+    clip-path: circle(360px at var(--x, 50%) var(--y, 50%));
+    transition: clip-path 0.55s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae :is(.pilula, .mais button)::before {
+    transition: none;
+  }
+}
+
+.ae .nota {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ae .link-linha {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+/* Faixa de chamada no fim de uma página. */
+.ae .chamada {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: flex-start;
+  padding: 88px var(--lado) 56px;
+}
+
+.ae .chamada h2 {
+  font-size: clamp(36px, 11.8vw, 56px);
+  line-height: 1.03;
+}
+
+@media (min-width: 1000px) {
+  .ae .chamada {
+    align-items: center;
+    gap: 36px;
+    padding: 132px var(--lado) 96px;
+    text-align: center;
+  }
+
+  .ae .chamada h2 {
+    font-size: calc(88 * var(--u));
+    max-width: 900px;
+    text-wrap: balance;
+  }
+
+  .ae .chamada .pilula {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae .pilula {
+    transition: none;
+  }
+}
+
+/* Troca de página: a nova sobe por cima da antiga com o topo em arco, como os recortes das fotos. */
+.ae .topo-site {
+  view-transition-name: topo;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: pagina-arco 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+@keyframes pagina-arco {
+  from {
+    clip-path: inset(100% 0 0 0 round 50% 50% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0 0 0 0);
+  }
+}
+
+/* Formas de fundo (Sobre e Contato): se desenham já durante a entrada da página.
+   O aro fecha a volta como um traço; a mancha magenta preenche de baixo para cima. */
+@property --desenho {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 360deg;
+}
+
+.ae .desenha-traco {
+  mask-image: conic-gradient(#000 var(--desenho), transparent 0);
+  animation: desenha-traco 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.2s backwards;
+}
+
+.ae .desenha-mancha {
+  animation: desenha-mancha 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.2s backwards;
+}
+
+/* O letreiro da home é escrito da esquerda para a direita. */
+.ae .desenha-letra {
+  animation: desenha-letra 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.2s backwards;
+}
+
+@keyframes desenha-letra {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+
+/* Faixa do topo da página: o arco da troca de página só chega nela no fim, então ela espera um pouco e preenche rápido.
+   Preenche de cima para baixo, e o aro dentro dela vem em seguida. */
+.ae .desenha-faixa {
+  animation: desenha-faixa 0.55s cubic-bezier(0.33, 1, 0.68, 1) 0.35s backwards;
+}
+
+.ae .desenha-faixa .desenha-traco {
+  animation-delay: 0.45s;
+}
+
+@keyframes desenha-faixa {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes desenha-traco {
+  from {
+    --desenho: 0deg;
+  }
+}
+
+@keyframes desenha-mancha {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae :is(.desenha-traco, .desenha-mancha, .desenha-faixa, .desenha-letra) {
+    animation: none;
+  }
+}
+
+/* Sobre fundo rosa, roxo ou preto a seleção inverte: fundo branco, letra rosa. */
+.ae :is(.tx-m, .tx-d, .tx-k, .tx-s)::selection,
+.ae :is(.tx-m, .tx-d, .tx-k, .tx-s) *::selection {
+  background: #fff;
+  color: #a7075d;
+}
+
+/* A foto do topo da home sobe em arco ao abrir a página, como as outras fotos ao entrar na tela. */
+.ae .desenha-foto {
+  animation: desenha-foto 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.2s backwards;
+}
+
+@keyframes desenha-foto {
+  from {
+    clip-path: inset(100% 0 0 0 round 50% 50% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae .desenha-foto {
+    animation: none;
+  }
+}
