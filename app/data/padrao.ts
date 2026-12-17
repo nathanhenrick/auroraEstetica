@@ -6,7 +6,7 @@ export const empresaPadrao: Empresa = {
   nome: 'Clínica Arte Estética',
   cnpj: null,
   telefone: '',
-  whatsapp: '',
+  whatsapp: '44999313940',
   instagram: 'dra.artemizia__harmonizacao',
   email: null,
   endereco: '',

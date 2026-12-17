@@ -13,6 +13,10 @@ const com = (campos: Record<string, string | null>) => {
 }
 
 describe('WhatsApp', () => {
+  it('sem API, usa o WhatsApp da clínica', () => {
+    expect(com({}).whatsapp()).toBe('https://wa.me/5544999313940')
+  })
+
   it.each([
     ['(44) 99999-1234', 'https://wa.me/5544999991234'],
     ['(44) 3622-1234', 'https://wa.me/554436221234'],
