@@ -3,7 +3,7 @@ import type Quill from 'quill'
 import 'quill/dist/quill.snow.css'
 
 /** Campo de texto formatado (Quill). As imagens sobem para a API; nada fica em base64. */
-const props = defineProps<{ id: string; rotuloId: string; descritoPor?: string; barra?: 'titulo' | 'texto' }>()
+const props = defineProps<{ id: string; rotuloId: string; descritoPor?: string; placeholder?: string; barra?: 'titulo' | 'texto' }>()
 const valor = defineModel<string>({ default: '' })
 
 const area = ref<HTMLElement | null>(null)
@@ -59,6 +59,7 @@ onMounted(async () => {
   const conjunto = conjuntos[props.barra ?? 'completa']
 
   editor = new Editor(area.value, {
+    placeholder: props.placeholder,
     theme: 'snow',
     // Mesma lista do que a API deixa passar.
     formats: conjunto.formats,

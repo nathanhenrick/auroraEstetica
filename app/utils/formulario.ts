@@ -8,6 +8,8 @@ export interface CampoFormulario {
   /** Não aparece no formulário, mas o valor continua indo no envio. */
   oculto?: boolean
   dica?: string
+  /** Exemplo mostrado dentro do campo vazio. Todo campo de digitar tem um. */
+  placeholder?: string
   maximo?: number
   padrao?: unknown
   opcoes?: { valor: string | number; rotulo: string }[]

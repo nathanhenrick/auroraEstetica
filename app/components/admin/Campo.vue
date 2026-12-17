@@ -41,12 +41,14 @@ const tipoEntrada = computed(
         :rotulo-id="`${id}-rotulo`"
         :descrito-por="descricao"
         :barra="campo.barra"
+        :placeholder="campo.placeholder"
       />
       <textarea
         v-else-if="campo.tipo === 'area' || campo.tipo === 'linhas'"
         :id="id"
         v-model="valor"
         :rows="campo.tipo === 'linhas' ? 12 : 6"
+        :placeholder="campo.placeholder"
         :maxlength="campo.maximo"
         :required="obrigatorio"
         :aria-describedby="descricao"
@@ -69,6 +71,7 @@ const tipoEntrada = computed(
         :id="id"
         v-model="valor"
         :type="tipoEntrada"
+        :placeholder="campo.placeholder"
         :min="campo.tipo === 'numero' ? 0 : undefined"
         :maxlength="campo.maximo"
         :required="obrigatorio"
