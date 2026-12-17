@@ -58,7 +58,7 @@ const paginas = [
       </div>
     </div>
     <div class="fim">
-      <p>{{ ['Clínica Arte Estética', dados.cidade, dados.estado].filter(Boolean).join(', ') }}<template v-if="dados.cnpj"><br>CNPJ {{ dados.cnpj }}</template></p>
+      <p>{{ ['Clínica Arte Estética', dados.cidade, dados.estado].filter(Boolean).join(', ') }}<template v-if="dados.cnpj"><br>CNPJ {{ dados.cnpj }}</template><br>Site por <a class="link-linha" href="https://wa.me/5544991486389?text=Oi%2C%20vi%20o%20site%20da%20Arte%20Est%C3%A9tica%20e%20quero%20um%20site" target="_blank" rel="noopener">Nathan Henrick</a></p>
       <nav aria-label="Informações legais">
         <NuxtLink to="/privacidade">Política de privacidade</NuxtLink>
         <NuxtLink to="/termos-de-uso">Termos de uso</NuxtLink>
