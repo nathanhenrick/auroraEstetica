@@ -16,13 +16,12 @@ defineProps<{ titulo: string }>()
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 48px;
+  margin-bottom: 30px;
 }
 
 h1 {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 52px;
+  line-height: 1;
   color: var(--tinta);
 }
 
@@ -32,7 +31,7 @@ h1 {
   }
 
   h1 {
-    font-size: 26px;
+    font-size: 38px;
   }
 }
 </style>

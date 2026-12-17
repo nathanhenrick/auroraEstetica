@@ -32,13 +32,13 @@ const nome = computed(() => props.item.charAt(0).toUpperCase() + props.item.slic
         <span>{{ nome }} {{ i + 1 }}</span>
         <div class="botoes">
           <button type="button" :disabled="i === 0" :aria-label="`Subir ${item} ${i + 1}`" @click="mover(i, -1)">
-            <i class="bi bi-arrow-up" aria-hidden="true" />
+            Subir
           </button>
           <button type="button" :disabled="i === itens.length - 1" :aria-label="`Descer ${item} ${i + 1}`" @click="mover(i, 1)">
-            <i class="bi bi-arrow-down" aria-hidden="true" />
+            Descer
           </button>
           <button type="button" :disabled="itens.length <= minimo" :aria-label="`Remover ${item} ${i + 1}`" @click="remover(i)">
-            <i class="bi bi-trash" aria-hidden="true" />
+            Remover
           </button>
         </div>
       </div>
@@ -47,7 +47,7 @@ const nome = computed(() => props.item.charAt(0).toUpperCase() + props.item.slic
     </div>
 
     <button v-if="itens.length < maximo" type="button" class="painel-botao painel-botao--contorno incluir" @click="incluir">
-      <i class="bi bi-plus-lg" aria-hidden="true" /> Incluir {{ item }}
+      Incluir {{ item }}
     </button>
   </div>
 </template>
@@ -62,20 +62,21 @@ const nome = computed(() => props.item.charAt(0).toUpperCase() + props.item.slic
 .rotulo {
   font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
 }
 
 .linha {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px;
+  padding: 16px;
   border: 1px solid var(--linha);
-  border-radius: 8px;
+  border-radius: 24px;
 }
 
 .topo {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: space-between;
   align-items: center;
   color: var(--roxo);
@@ -89,10 +90,12 @@ const nome = computed(() => props.item.charAt(0).toUpperCase() + props.item.slic
 }
 
 .botoes button {
-  width: 32px;
-  height: 32px;
+  min-height: 34px;
+  padding: 0 12px;
   border: 1px solid var(--linha-forte);
-  border-radius: 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
   background: #fff;
   color: var(--roxo);
   cursor: pointer;
@@ -116,7 +119,7 @@ textarea {
   width: 100%;
   padding: 8px 12px;
   border: 1px solid #d6cdd5;
-  border-radius: 6px;
+  border-radius: 20px;
   background: #fff;
   color: var(--tinta);
   font-size: 14px;

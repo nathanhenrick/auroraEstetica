@@ -96,14 +96,14 @@ onMounted(async () => {
 <style scoped>
 .editor :deep(.ql-toolbar.ql-snow) {
   border-color: #d6cdd5;
-  border-radius: 6px 6px 0 0;
+  border-radius: 20px 20px 0 0;
   background: #f7f4f7;
 }
 
 .editor :deep(.ql-container.ql-snow) {
   border-color: #d6cdd5;
-  border-radius: 0 0 6px 6px;
-  font-family: var(--sans);
+  border-radius: 0 0 20px 20px;
+  font-family: 'Manrope', sans-serif;
   font-size: 16px;
 }
 

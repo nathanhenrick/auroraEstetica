@@ -13,10 +13,8 @@ const mudar = (campo: string, evento: Event) =>
 <template>
   <div class="filtros">
     <button type="button" class="alternar" :class="{ aberto }" :aria-expanded="aberto" @click="aberto = !aberto">
-      <i class="bi bi-sliders" aria-hidden="true" />
       Filtros avançados
       <span v-if="ativos" class="contagem">{{ ativos }}</span>
-      <i class="bi" :class="aberto ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true" />
     </button>
 
     <div v-show="aberto" class="gaveta">
@@ -31,7 +29,7 @@ const mudar = (campo: string, evento: Event) =>
         <option v-for="opcao in filtro.opcoes" :key="opcao.valor" :value="opcao.valor">{{ opcao.rotulo }}</option>
       </select>
       <button v-if="ativos" type="button" class="limpar" @click="valores = {}">
-        <i class="bi bi-x-circle" aria-hidden="true" /> Limpar filtros
+        Limpar filtros
       </button>
     </div>
   </div>
@@ -49,9 +47,10 @@ const mudar = (campo: string, evento: Event) =>
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  min-height: 40px;
+  padding: 6px 18px;
   border: 1px solid var(--roxo);
-  border-radius: 8px;
+  border-radius: 999px;
   background: transparent;
   color: var(--roxo);
   font-size: 14px;
@@ -85,18 +84,18 @@ const mudar = (campo: string, evento: Event) =>
   gap: 10px;
   margin-top: 12px;
   padding: 14px;
-  border: 1px solid #ececec;
-  border-radius: 12px;
-  background: #fafafa;
+  border: 1px solid #ecd6e1;
+  border-radius: 24px;
+  background: #fdf7fa;
 }
 
 select {
   flex: 1 1 180px;
   max-width: 260px;
-  min-height: 34px;
-  padding: 4px 8px;
+  min-height: 40px;
+  padding: 4px 16px;
   border: 1px solid var(--linha-forte);
-  border-radius: 6px;
+  border-radius: 999px;
   background: #fff;
   font-size: 14px;
 }

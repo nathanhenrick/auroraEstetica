@@ -109,7 +109,7 @@ onMounted(carregar)
       <div class="barra">
         <AdminBusca v-model="busca" />
         <NuxtLink :to="`/admin/${slug}/novo`" class="painel-botao">
-          <i class="bi bi-plus-lg" aria-hidden="true" /> {{ novo }}
+          {{ novo }}
         </NuxtLink>
       </div>
 

@@ -64,20 +64,18 @@ const tipoEntrada = computed(
         :obrigatorio="obrigatorio"
         :descrito-por="descricao"
       />
-      <div v-else class="com-icone">
-        <i v-if="campo.icone" class="bi" :class="campo.icone" aria-hidden="true" />
-        <input
-          :id="id"
-          v-model="valor"
-          :type="tipoEntrada"
-          :min="campo.tipo === 'numero' ? 0 : undefined"
-          :maxlength="campo.maximo"
-          :required="obrigatorio"
-          :autocomplete="campo.tipo === 'senha' ? 'new-password' : 'off'"
-          :aria-describedby="descricao"
-          :aria-invalid="!!erro"
-        >
-      </div>
+      <input
+        v-else
+        :id="id"
+        v-model="valor"
+        :type="tipoEntrada"
+        :min="campo.tipo === 'numero' ? 0 : undefined"
+        :maxlength="campo.maximo"
+        :required="obrigatorio"
+        :autocomplete="campo.tipo === 'senha' ? 'new-password' : 'off'"
+        :aria-describedby="descricao"
+        :aria-invalid="!!erro"
+      >
     </template>
 
     <p v-if="campo.dica" :id="`${id}-dica`" class="dica">{{ campo.dica }}</p>
@@ -97,39 +95,20 @@ const tipoEntrada = computed(
   font-size: 14px;
   font-weight: 700;
   color: var(--tinta);
-  text-transform: uppercase;
 }
 
 .req {
   color: #c0392b;
 }
 
-.com-icone {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.com-icone i {
-  position: absolute;
-  left: 12px;
-  color: var(--roxo);
-  font-size: 14px;
-  pointer-events: none;
-}
-
-.com-icone i + input {
-  padding-left: 36px;
-}
-
 input:not([type='checkbox'], [type='file']),
 select,
 textarea {
   width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
+  min-height: 48px;
+  padding: 10px 20px;
   border: 1px solid #d6cdd5;
-  border-radius: 6px;
+  border-radius: 999px;
   background: #fff;
   color: var(--tinta);
   font-size: 14px;
@@ -138,7 +117,8 @@ textarea {
     box-shadow 0.2s ease;
 }
 
-textarea {
+textarea:is(textarea) {
+  border-radius: 24px;
   resize: vertical;
 }
 

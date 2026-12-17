@@ -27,8 +27,8 @@ defineEmits<{ excluir: [linha: Record<string, unknown>]; limpar: [] }>()
         </td>
         <td class="meio fim acoes">
           <div>
-            <AdminAcaoBotao icone="bi-pencil" :rotulo="`Editar ${linha[campoNome]}`" :para="`${base}/${linha.id}`" />
-            <AdminAcaoBotao icone="bi-trash" :rotulo="`Excluir ${linha[campoNome]}`" perigo @acao="$emit('excluir', linha)" />
+            <AdminAcaoBotao texto="Editar" :rotulo="`Editar ${linha[campoNome]}`" :para="`${base}/${linha.id}`" />
+            <AdminAcaoBotao texto="Excluir" :rotulo="`Excluir ${linha[campoNome]}`" perigo @acao="$emit('excluir', linha)" />
           </div>
         </td>
       </tr>
@@ -52,15 +52,17 @@ table {
 
 th,
 td {
-  padding: 6px 8px;
-  border-bottom: 1px solid #e9e9e9;
+  padding: 10px 8px;
+  border-bottom: 1px solid #f1e4ea;
   text-align: left;
   vertical-align: middle;
 }
 
 th {
+  padding-bottom: 12px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--roxo);
+  color: #a7075d;
 }
 
 .meio {
@@ -73,12 +75,16 @@ th {
   padding-right: 16px;
 }
 
-tbody tr:nth-child(odd) {
-  background: #f7f7f7;
+tbody tr {
+  transition: background-color 0.4s ease;
 }
 
 tbody tr:hover {
-  background: #efefef;
+  background: #fdf2f6;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .nada td {
@@ -92,7 +98,7 @@ img {
   height: 48px;
   margin: 0 auto;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 14px;
 }
 
 .acoes div {
@@ -114,12 +120,11 @@ img {
   }
 
   tbody tr,
-  tbody tr:nth-child(odd),
   tbody tr:hover {
     margin-bottom: 8px;
-    padding: 14px;
-    border: 1px solid #e3e3e3;
-    border-radius: 8px;
+    padding: 16px 18px;
+    border: 1px solid #ecd6e1;
+    border-radius: 24px;
     background: #fff;
   }
 

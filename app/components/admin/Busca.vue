@@ -4,7 +4,6 @@ const texto = defineModel<string>({ required: true })
 
 <template>
   <label class="busca">
-    <i class="bi bi-search" aria-hidden="true" />
     <span class="so-leitor">Pesquisar</span>
     <input v-model="texto" type="search" placeholder="Pesquisar">
   </label>
@@ -16,17 +15,16 @@ const texto = defineModel<string>({ required: true })
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 38px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: #f6f6f6;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid #ecd6e1;
+  border-radius: 999px;
+  background: #fff;
   font-size: 14px;
 }
 
 .busca:focus-within {
   border-color: var(--roxo);
-  outline: 2px solid var(--roxo);
   background: #fff;
 }
 

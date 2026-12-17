@@ -58,7 +58,6 @@ const mostrar = computed(() => previa.value || props.atual)
         :aria-describedby="descritoPor"
         @change="escolher"
       >
-      <i class="bi bi-cloud-arrow-up" aria-hidden="true" />
       <span v-if="arquivo" class="nome">{{ arquivo.name }}</span>
       <span v-else><strong>Clique para escolher</strong> ou arraste o arquivo aqui</span>
     </div>
@@ -78,7 +77,7 @@ img {
   max-width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 24px;
 }
 
 .area {
@@ -88,10 +87,10 @@ img {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 144px;
-  padding: 24px 16px;
+  min-height: 104px;
+  padding: 20px 16px;
   border: 1px dashed var(--linha-forte);
-  border-radius: 6px;
+  border-radius: 24px;
   background: #fbf9fb;
   color: var(--suave);
   font-size: 14px;

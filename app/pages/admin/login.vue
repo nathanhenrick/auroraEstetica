@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Mesmo desenho do login do painel do Akasha Mística: foto de um lado, formulário do outro.
+// No desenho do site: foto redonda e ramo de flores no magenta de um lado, formulário do outro.
 definePageMeta({ layout: false })
 useHead({ title: 'Clínica Arte Estética | Entrar', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 
@@ -39,31 +39,26 @@ async function entrar() {
 <template>
   <div class="entrada">
     <aside class="visual" aria-hidden="true">
-      <div class="veu">
-        <span class="selo">SISTEMA DE GESTÃO</span>
-        <p class="marca">Clínica Arte Estética</p>
-        <p class="descricao">Acesso exclusivo para administradores<br>do site da Clínica Arte Estética.</p>
+      <div class="retrato">
+        <span class="aro" />
+        <img class="foto" src="/design/ambiente.jpg" alt="">
+        <img class="ramo" src="/design/ramo-claro.svg" alt="">
       </div>
+      <p class="frase">Naturalidade <i>e Segurança</i></p>
     </aside>
 
     <main class="lado">
       <div class="miolo">
         <div class="topo-form">
-          <NuxtLink to="/" class="logo">
-            <img src="/logo.svg" alt="Clínica Arte Estética, ir para a página inicial" width="170" height="56">
-          </NuxtLink>
-          <h1>Bem-vindo de volta</h1>
-          <p>Entre com suas credenciais para acessar o painel de administração.</p>
+          <NuxtLink to="/" class="logo" aria-label="Clínica Arte Estética, ir para a página inicial"><SiteLogoEscrita /></NuxtLink>
+          <h1>Bom te ver <i>de novo</i></h1>
+          <p>Acesse o painel da Clínica Arte Estética.</p>
         </div>
 
         <form novalidate @submit.prevent="entrar">
           <div class="grupo" :class="{ invalido: enviado && !email.trim() }">
             <label for="email">E-mail</label>
             <div class="caixa">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 6-10 7L2 6" />
-              </svg>
               <input
                 id="email"
                 v-model="email"
@@ -81,31 +76,18 @@ async function entrar() {
           <div class="grupo" :class="{ invalido: enviado && !senha }">
             <label for="senha">Senha</label>
             <div class="caixa">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="3" y="11" width="18" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
               <input
                 id="senha"
                 v-model="senha"
                 :type="mostrarSenha ? 'text' : 'password'"
-                placeholder="••••••••"
+                placeholder="Sua senha"
                 autocomplete="current-password"
                 :aria-invalid="enviado && !senha"
                 :aria-describedby="enviado && !senha ? 'erro-senha' : undefined"
                 @input="erro = ''"
               >
-              <button
-                type="button"
-                class="olho"
-                :aria-label="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'"
-                @click="mostrarSenha = !mostrarSenha"
-              >
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                  <circle cx="12" cy="12" r="3" />
-                  <path v-if="mostrarSenha" d="M3 3l18 18" />
-                </svg>
+              <button type="button" class="olho" @click="mostrarSenha = !mostrarSenha">
+                {{ mostrarSenha ? 'Ocultar' : 'Mostrar' }}
               </button>
             </div>
             <span v-if="enviado && !senha" id="erro-senha" class="aviso" role="alert">Preencha a senha.</span>
@@ -115,9 +97,7 @@ async function entrar() {
 
           <button type="submit" class="enviar" :disabled="entrando">{{ entrando ? 'Entrando…' : 'Entrar' }}</button>
 
-          <p class="voltar">
-            Voltar para a <NuxtLink to="/"><span class="sublinhado">Página Inicial</span></NuxtLink>
-          </p>
+          <NuxtLink to="/" class="voltar">Voltar para o site</NuxtLink>
         </form>
       </div>
     </main>
@@ -126,74 +106,33 @@ async function entrar() {
 
 <style scoped>
 .entrada {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --rosa-forte: #a7075d;
+  --curva: cubic-bezier(0.6, 0, 0.2, 1);
+  --serif: 'Bodoni Moda', serif;
+  font-family: 'Manrope', sans-serif;
+  color: #030203;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 100vh;
   min-height: 100svh;
-  background: #fff;
+  background: #fff url('/design/grao-claro.svg');
 }
 
 .visual {
   display: none;
-  position: relative;
-  overflow: hidden;
-  background: var(--roxo-escuro);
-}
-
-.visual img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.55;
-}
-
-.veu {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 40px;
-  color: #fff;
-  background: linear-gradient(to top, rgba(62, 3, 34, 0.85), rgba(62, 3, 34, 0.15) 60%, transparent);
-}
-
-.selo {
-  padding: 5px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-
-.marca {
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.descricao {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.82);
 }
 
 .lado {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 20px;
+  padding: 40px 22px;
 }
 
 .miolo {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
   width: 100%;
   max-width: 400px;
 }
@@ -202,80 +141,90 @@ async function entrar() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   text-align: center;
 }
 
 .logo {
   display: block;
-  margin-bottom: 10px;
+  width: 230px;
+  margin-bottom: 14px;
   border-radius: 8px;
 }
 
-.logo img {
+.logo :deep(svg) {
   display: block;
-  width: 160px;
+  width: 100%;
   height: auto;
 }
 
+.logo :deep(path[fill='#030203']) {
+  fill: #a7075d;
+}
+
+.logo :deep(path[fill='#B5AEB2']) {
+  fill: #f6bfd2;
+}
+
 h1 {
-  font-family: inherit;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+h1 i {
+  display: block;
+  color: var(--rosa-forte);
 }
 
 .topo-form p {
-  font-size: 14px;
-  color: var(--suave);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .grupo {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
 }
 
 label {
+  padding-left: 22px;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--suave);
+  font-weight: 700;
 }
 
 .caixa {
   display: flex;
   align-items: center;
-  border: 1.5px solid var(--linha-forte);
-  border-radius: 8px;
+  border: 1px solid #030203;
+  border-radius: 999px;
   background: #fff;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.4s var(--curva), box-shadow 0.4s var(--curva);
 }
 
-/* O contorno de foco fica na caixa inteira, com o ícone dentro. */
 .caixa:has(input:focus) {
-  border-color: var(--roxo);
-  outline: 2px solid var(--roxo);
-}
-
-.caixa > svg {
-  flex: none;
-  margin: 0 10px 0 13px;
-  color: var(--roxo);
+  border-color: var(--rosa-forte);
+  box-shadow: 0 0 0 1px var(--rosa-forte);
 }
 
 input {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
-  padding: 8px 8px 8px 0;
+  min-height: 52px;
+  padding: 10px 22px;
   border: 0;
+  border-radius: 999px;
   background: transparent;
+  font: inherit;
   font-size: 16px;
 }
 
@@ -284,21 +233,22 @@ input:focus-visible {
 }
 
 .olho {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
+  min-height: 44px;
+  margin-right: 6px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 999px;
   background: none;
-  color: var(--suave);
+  color: var(--rosa-forte);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
-  transition: color 0.2s ease;
 }
 
 .olho:focus-visible {
-  outline-offset: -4px;
+  outline: 2px solid var(--rosa-forte);
+  outline-offset: -2px;
 }
 
 .grupo.invalido .caixa {
@@ -306,35 +256,33 @@ input:focus-visible {
 }
 
 .aviso {
-  font-size: 12px;
+  padding-left: 22px;
+  font-size: 13px;
   color: #a3262a;
 }
 
 .alerta {
-  padding: 10px 14px;
+  padding: 12px 22px;
   border: 1px solid rgba(163, 38, 42, 0.35);
-  border-radius: 8px;
+  border-radius: 999px;
   background: rgba(163, 38, 42, 0.06);
   font-size: 14px;
+  text-align: center;
   color: #a3262a;
 }
 
 .enviar {
-  min-height: 44px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--roxo);
+  min-height: 54px;
+  margin-top: 6px;
+  border: 1px solid var(--rosa-forte);
+  border-radius: 999px;
+  background: var(--rosa-forte);
   color: #fff;
-  font-size: 14px;
+  font: inherit;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    scale 0.12s ease;
-}
-
-.enviar:active:not(:disabled) {
-  scale: 0.98;
+  transition: background-color 0.5s var(--curva), border-color 0.5s var(--curva);
 }
 
 .enviar:disabled {
@@ -343,34 +291,144 @@ input:focus-visible {
 }
 
 .voltar {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 14px;
-  text-align: right;
-  color: var(--suave);
-}
-
-.voltar a {
-  color: var(--tinta);
   font-weight: 700;
-  text-decoration: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color 0.5s var(--curva), text-underline-offset 0.5s var(--curva);
 }
 
 @media (hover: hover) {
-  .olho:hover {
-    color: var(--roxo);
+  .enviar:hover:not(:disabled) {
+    background: #030203;
+    border-color: #030203;
   }
 
-  .enviar:hover:not(:disabled) {
-    background: var(--roxo-medio);
+  .voltar:hover {
+    color: var(--rosa-forte);
+    text-underline-offset: 10px;
   }
 }
 
 @media (min-width: 900px) {
   .entrada {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .visual {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    padding: 48px;
+    background: #a7075d url('/design/grao-escuro.svg');
+    color: #fff;
+  }
+
+  .retrato {
+    position: relative;
+    width: min(70%, 430px, 52vh);
+    aspect-ratio: 1;
+  }
+
+  .aro {
+    position: absolute;
+    inset: -34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .ramo {
+    position: absolute;
+    left: -24%;
+    bottom: -9%;
+    width: 66%;
+    rotate: -14deg;
+  }
+
+  .frase {
+    position: relative;
+    font-family: var(--serif);
+    font-size: clamp(36px, 3.6vw, 56px);
+    font-weight: 500;
+    line-height: 1.02;
+    text-align: center;
+  }
+
+  .frase i {
     display: block;
+    color: #f8c7d8;
+  }
+}
+
+/* Tela baixa: tudo encolhe para o login caber sem rolagem. */
+@media (max-height: 820px) {
+  .lado {
+    padding-block: 16px;
+  }
+
+  .miolo {
+    gap: 18px;
+  }
+
+  .topo-form {
+    gap: 6px;
+  }
+
+  .logo {
+    width: 160px;
+    margin-bottom: 2px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .topo-form p {
+    font-size: 14px;
+  }
+
+  form {
+    gap: 10px;
+  }
+
+  .grupo {
+    gap: 4px;
+  }
+
+  input {
+    min-height: 44px;
+  }
+
+  .enviar {
+    min-height: 46px;
+    margin-top: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caixa,
+  .enviar,
+  .voltar {
+    transition: none;
   }
 }
 </style>
