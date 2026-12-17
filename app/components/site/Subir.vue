@@ -37,7 +37,9 @@ function subir() {
   padding: 0;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  /* Contorno na própria borda: em box-shadow o anel saía fino e mais grosso de um lado. */
+  border: 2px solid #030203;
+  box-shadow: none;
   transition:
     opacity 0.5s cubic-bezier(0.6, 0, 0.2, 1),
     translate 0.5s cubic-bezier(0.6, 0, 0.2, 1),
@@ -48,7 +50,7 @@ function subir() {
 /* No hover o botão fica preto: o contorno branco mantém o círculo visível nas seções pretas. */
 @media (hover: hover) {
   .subir.subir.subir.subir.subir:hover {
-    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+    border-color: #fff;
   }
 }
 
