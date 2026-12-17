@@ -1,4 +1,4 @@
-/** Escolha de cookies do visitante. Só o mapa do Google depende dela. */
+/** Escolha de cookies do visitante. O mapa do Google e o Google Analytics dependem dela. */
 export function useCookies() {
   const escolha = useCookie<'todos' | 'necessarios' | null>('arteestetica_cookies', {
     default: () => null,

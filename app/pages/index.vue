@@ -42,7 +42,7 @@ useSeo('Início', () => textos.dados.hero_texto)
 
     <section class="quinze tx-d">
       <div class="num serifa" aria-hidden="true">15</div>
-      <SiteFoto class="img" ilustrativa="/design/atendimento.jpg" alt="atendimento" sizes="260px md:410px" />
+      <SiteFoto class="img" :src="textos.dados.atendimento_foto_url" ilustrativa="/design/atendimento.jpg" alt="atendimento" sizes="260px md:410px" />
       <div class="txt">
         <h2>Um cuidado pensado para você <i>continuar sendo você</i></h2>
         <p>São mais de 15 anos de harmonização facial e procedimentos estéticos em Umuarama.</p>
@@ -51,6 +51,8 @@ useSeo('Início', () => textos.dados.hero_texto)
     </section>
 
     <SitePassos :itens="passos" />
+
+    <SiteAvaliacoes />
 
     <SiteInstagram />
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { endereco, mapa, horarios } = useContato()
+const textos = useTextosStore()
 </script>
 
 <template>
@@ -15,7 +16,7 @@ const { endereco, mapa, horarios } = useContato()
         </div>
       </dl>
     </div>
-    <SiteFoto class="img" ilustrativa="/design/ambiente.jpg" alt="ambiente da clínica" sizes="100vw lg:700px" />
+    <SiteFoto class="img" :src="textos.dados.venha_foto_url" ilustrativa="/design/ambiente.jpg" alt="ambiente da clínica" sizes="100vw lg:700px" />
   </section>
 </template>
 

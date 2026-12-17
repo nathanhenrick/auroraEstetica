@@ -1,6 +1,14 @@
 <script setup lang="ts">
 const { instagram } = useContato()
+const textos = useTextosStore()
 const fotos = ['atendimento', 'cilios', 'preenchimento', 'bioestimulador', 'ambiente']
+// Cada quadro usa a foto do painel; sem ela, a ilustrativa do design.
+const enviadas = computed(() => fotos.map((_, i) => textos.dados[`instagram_foto_${i + 1}_url` as 'instagram_foto_1_url']))
+// Publicações reais, quando o token do Instagram está no servidor (ver InstagramService na API).
+// Sem token a API devolve lista vazia e valem as fotos do painel.
+const { data: posts } = await useAsyncData('instagram-feed', () => apiPublica<{ imagem: string; link: string }[]>('/instagram').catch(() => []), {
+  default: () => [],
+})
 const trilho = ref<HTMLElement | null>(null)
 
 // Cada seta só aparece se ainda tem foto para mostrar naquele lado.
@@ -40,6 +48,8 @@ let ultimoX: number | null = null
 function pegar(e: PointerEvent) {
   if (e.pointerType !== 'mouse' || e.button !== 0) return
   ultimoX = e.clientX
+  // Em cima de uma publicação o clique é do link: capturar o ponteiro engoliria o clique.
+  if ((e.target as Element).closest('a')) return
   trilho.value?.setPointerCapture(e.pointerId)
 }
 function arrastar(e: PointerEvent) {
@@ -62,7 +72,7 @@ function soltar() {
       ref="trilho"
       class="trilho"
       role="group"
-      aria-label="Fotos ilustrativas, role para o lado"
+      aria-label="Fotos do Instagram, role para o lado"
       tabindex="0"
       @pointerdown="pegar"
       @pointermove="arrastar"
@@ -70,8 +80,13 @@ function soltar() {
       @pointercancel="soltar"
       @scroll.passive="medir"
     >
-      <figure v-for="(f, i) in fotos" :key="f" class="post">
-        <SiteFoto class="quadro" :ilustrativa="`/design/${f}.jpg`" :alt="`foto ${i + 1}`" :marca="false" sizes="340px" />
+      <template v-if="posts.length">
+        <a v-for="(p, i) in posts" :key="p.link" :href="p.link" target="_blank" rel="noopener" class="post" draggable="false">
+          <img class="quadro real" :src="p.imagem" :alt="`Publicação ${i + 1} no Instagram`" loading="lazy" draggable="false">
+        </a>
+      </template>
+      <figure v-for="(f, i) in posts.length ? [] : fotos" :key="f" class="post">
+        <SiteFoto class="quadro" :src="enviadas[i]" :ilustrativa="`/design/${f}.jpg`" :alt="`foto ${i + 1}`" :marca="false" sizes="340px" />
         <figcaption aria-hidden="true">0{{ i + 1 }}A</figcaption>
       </figure>
     </div>
@@ -83,7 +98,7 @@ function soltar() {
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
-    <p class="aviso">Imagens ilustrativas.</p>
+    <p v-if="!posts.length && enviadas.some((f) => !f)" class="aviso">Imagens ilustrativas.</p>
     <Botao v-if="instagram" :href="instagram.href" class="pilula pilula--branca seguir">
       Seguir<span class="longo">&nbsp;no Instagram</span>
     </Botao>
@@ -164,6 +179,12 @@ h2 {
   aspect-ratio: 4 / 5;
   pointer-events: none;
   background: #2a1820;
+}
+
+.real {
+  display: block;
+  width: 100%;
+  object-fit: cover;
 }
 
 figcaption {

@@ -18,6 +18,7 @@ export const empresaPadrao: Empresa = {
   horario_atendimento: '',
   maps_url: null,
   produtos_orcamento: [],
+  google_analytics_id: null,
 }
 
 const titulosPadrao: Record<string, string> = {
@@ -63,6 +64,14 @@ export const textosPadrao: TextosSite = {
   hero_titulo: 'Naturalidade e segurança em cada detalhe',
   hero_texto: 'Harmonização facial e estética em Umuarama há mais de 15 anos.',
   hero_foto_url: null,
+  atendimento_foto_url: null,
+  venha_foto_url: null,
+  sobre_foto_url: null,
+  instagram_foto_1_url: null,
+  instagram_foto_2_url: null,
+  instagram_foto_3_url: null,
+  instagram_foto_4_url: null,
+  instagram_foto_5_url: null,
   sobre_titulo: 'Sobre a Clínica Arte Estética',
   sobre_descricao:
     '<p>A Clínica Arte Estética trabalha com harmonização facial e procedimentos estéticos em Umuarama há mais de 15 anos.</p>',

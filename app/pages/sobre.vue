@@ -14,7 +14,7 @@ useSeo('Sobre', () => textos.dados.sobre_descricao.replace(/<[^>]+>/g, ' ').repl
         <SiteAcao rotulo="Pedir orçamento no WhatsApp" tom="preta" />
       </div>
       <div class="palco tx-m">
-        <SiteFoto class="img" ilustrativa="/design/retrato.jpg" alt="retrato" prioridade sizes="300px md:410px" />
+        <SiteFoto class="img" :src="textos.dados.sobre_foto_url" ilustrativa="/design/retrato.jpg" alt="retrato" prioridade sizes="300px md:410px" />
       </div>
     </section>
 

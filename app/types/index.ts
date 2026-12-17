@@ -14,6 +14,7 @@ export interface Empresa {
   horario_atendimento: string
   maps_url: string | null
   produtos_orcamento: string[]
+  google_analytics_id: string | null
 }
 
 export interface ItemTexto {
@@ -26,6 +27,14 @@ export interface TextosSite {
   hero_titulo: string
   hero_texto: string
   hero_foto_url: string | null
+  atendimento_foto_url: string | null
+  venha_foto_url: string | null
+  sobre_foto_url: string | null
+  instagram_foto_1_url: string | null
+  instagram_foto_2_url: string | null
+  instagram_foto_3_url: string | null
+  instagram_foto_4_url: string | null
+  instagram_foto_5_url: string | null
   sobre_titulo: string
   sobre_descricao: string
   sobre_h1: string
