@@ -242,9 +242,9 @@ nav {
   padding: 8px 20px;
   border-radius: 999px;
   color: #fff;
-  font-family: 'Bodoni Moda', serif;
-  font-size: 20px;
-  font-weight: 500;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   transition:
@@ -255,7 +255,6 @@ nav {
 .item.atual {
   background: #fff;
   color: #a7075d;
-  font-style: italic;
 }
 
 .pe {
