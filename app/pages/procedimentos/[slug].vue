@@ -93,7 +93,6 @@ li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align
 li .serifa { font-style: italic; font-size: 28px; line-height: 1.2; }
 
 .depois { padding: 84px var(--lado) 56px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
-.depois .nota { max-width: 680px; }
 .depois h2 { margin-top: 18px; font-size: clamp(34px, 10vw, 46px); line-height: 1.05; }
 .depois h2 i { color: #a7075d; }
 .outros { list-style: none; margin: 0; padding: 0; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid #030203; }
