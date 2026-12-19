@@ -18,14 +18,13 @@ const props = withDefaults(
   <div class="foto">
     <NuxtImg
       :src="props.src || ilustrativa"
-      :alt="props.src ? alt : alt ? `Imagem ilustrativa: ${alt}` : ''"
+      :alt="alt"
       :sizes="sizes"
       format="webp"
       :loading="prioridade ? 'eager' : 'lazy'"
       :fetchpriority="prioridade ? 'high' : undefined"
       :style="{ objectPosition: props.src ? posicao : '50% 50%' }"
     />
-    <span v-if="marca && !props.src" class="selo" aria-hidden="true">imagem ilustrativa</span>
   </div>
 </template>
 
@@ -43,20 +42,5 @@ img {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.selo {
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  translate: -50% 0;
-  white-space: nowrap;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(3, 2, 3, 0.78);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.3;
 }
 </style>

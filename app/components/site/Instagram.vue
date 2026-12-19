@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const { instagram } = useContato()
 const textos = useTextosStore()
-const fotos = ['atendimento', 'cilios', 'preenchimento', 'bioestimulador', 'ambiente']
-// Cada quadro usa a foto do painel; sem ela, a ilustrativa do design.
-const enviadas = computed(() => fotos.map((_, i) => textos.dados[`instagram_foto_${i + 1}_url` as 'instagram_foto_1_url']))
+// Cada quadro usa a foto do painel; sem ela, o recorte do post em /design.
+const fotos = [1, 2, 3, 4, 5]
+const enviadas = computed(() => fotos.map((n) => textos.dados[`instagram_foto_${n}_url` as 'instagram_foto_1_url']))
 // Publicações reais, quando o token do Instagram está no servidor (ver InstagramService na API).
 // Sem token a API devolve lista vazia e valem as fotos do painel.
 const { data: posts } = await useAsyncData('instagram-feed', () => apiPublica<{ imagem: string; link: string }[]>('/instagram').catch(() => []), {
@@ -85,9 +85,8 @@ function soltar() {
           <img class="quadro real" :src="p.imagem" :alt="`Publicação ${i + 1} no Instagram`" loading="lazy" draggable="false">
         </a>
       </template>
-      <figure v-for="(f, i) in posts.length ? [] : fotos" :key="f" class="post">
-        <SiteFoto class="quadro" :src="enviadas[i]" :ilustrativa="`/design/${f}.jpg`" :alt="`foto ${i + 1}`" :marca="false" sizes="340px" />
-        <figcaption aria-hidden="true">0{{ i + 1 }}A</figcaption>
+      <figure v-for="(n, i) in posts.length ? [] : fotos" :key="n" class="post">
+        <SiteFoto class="quadro" :src="enviadas[i]" :ilustrativa="`/design/instagram-${n}.jpg`" :alt="`Publicação ${n} no Instagram`" :marca="false" sizes="340px" />
       </figure>
     </div>
     <div v-show="temAntes || temDepois" class="setas">
@@ -98,7 +97,6 @@ function soltar() {
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
-    <p v-if="!posts.length && enviadas.some((f) => !f)" class="aviso">Imagens ilustrativas.</p>
     <Botao v-if="instagram" :href="instagram.href" class="pilula pilula--branca seguir">
       Seguir<span class="longo">&nbsp;no Instagram</span>
     </Botao>
@@ -111,7 +109,7 @@ function soltar() {
   padding: 56px var(--lado) 60px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'titulo' 'trilho' 'aviso' 'setas' 'seguir';
+  grid-template-areas: 'titulo' 'trilho' 'setas' 'seguir';
   gap: 28px;
   justify-items: start;
 }
@@ -187,16 +185,6 @@ h2 {
   object-fit: cover;
 }
 
-figcaption {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-}
-
-.aviso {
-  grid-area: aviso;
-  font-size: 12px;
-}
 
 .setas {
   grid-area: setas;
@@ -226,7 +214,7 @@ figcaption {
   .ig {
     padding: 90px var(--lado) 96px;
     grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas: 'titulo setas seguir' 'trilho trilho trilho' 'aviso aviso aviso';
+    grid-template-areas: 'titulo setas seguir' 'trilho trilho trilho';
     column-gap: 12px;
     row-gap: 40px;
     align-items: end;
