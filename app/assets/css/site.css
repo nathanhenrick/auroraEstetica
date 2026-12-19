@@ -209,6 +209,8 @@ html:has(.ae) {
   --tinta-texto: #fff;
   position: relative;
   isolation: isolate;
+  /* O fundo não vai por baixo da borda: o branco não vaza pelo antialias do contorno enquanto o círculo abre. */
+  background-clip: padding-box;
   /* Estas transições valem na saída do hover: começam na hora. As da entrada estão no :hover. */
   transition:
     color 0.25s ease-out,
@@ -241,6 +243,10 @@ html:has(.ae) {
   .ae :is(.pilula.pilula.efeito, .mais button):hover {
     color: var(--tinta-texto);
     border-color: var(--tinta);
+    /* A borda já nasce da cor do círculo: se clareasse devagar, apareceria um risco branco em volta. */
+    transition:
+      color 0.5s cubic-bezier(0.6, 0, 0.2, 1),
+      border-color 0s;
   }
 
   /* Quando o círculo termina de abrir, o fundo vira a cor dele. Sem isso, a cor antiga
@@ -249,7 +255,7 @@ html:has(.ae) {
     background-color: var(--tinta);
     transition:
       color 0.5s cubic-bezier(0.6, 0, 0.2, 1),
-      border-color 0.5s cubic-bezier(0.6, 0, 0.2, 1),
+      border-color 0s,
       background-color 0s linear 0.55s;
   }
 
