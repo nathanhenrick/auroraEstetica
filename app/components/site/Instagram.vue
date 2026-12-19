@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const { instagram } = useContato()
 const textos = useTextosStore()
-// Cada quadro usa a foto do painel; sem ela, o recorte do post em /design.
-const fotos = [1, 2, 3, 4, 5]
-const enviadas = computed(() => fotos.map((n) => textos.dados[`instagram_foto_${n}_url` as 'instagram_foto_1_url']))
+const fotos = ['atendimento', 'cilios', 'preenchimento', 'bioestimulador', 'ambiente']
+// Cada quadro usa a foto do painel; sem ela, a do design.
+const enviadas = computed(() => fotos.map((_, i) => textos.dados[`instagram_foto_${i + 1}_url` as 'instagram_foto_1_url']))
 // Publicações reais, quando o token do Instagram está no servidor (ver InstagramService na API).
 // Sem token a API devolve lista vazia e valem as fotos do painel.
 const { data: posts } = await useAsyncData('instagram-feed', () => apiPublica<{ imagem: string; link: string }[]>('/instagram').catch(() => []), {
@@ -85,8 +85,8 @@ function soltar() {
           <img class="quadro real" :src="p.imagem" :alt="`Publicação ${i + 1} no Instagram`" loading="lazy" draggable="false">
         </a>
       </template>
-      <figure v-for="(n, i) in posts.length ? [] : fotos" :key="n" class="post">
-        <SiteFoto class="quadro" :src="enviadas[i]" :ilustrativa="`/design/instagram-${n}.jpg`" :alt="`Publicação ${n} no Instagram`" :marca="false" sizes="340px" />
+      <figure v-for="(f, i) in posts.length ? [] : fotos" :key="f" class="post">
+        <SiteFoto class="quadro" :src="enviadas[i]" :ilustrativa="`/design/${f}.jpg`" :alt="`Publicação ${i + 1} no Instagram`" :marca="false" sizes="340px" />
       </figure>
     </div>
     <div v-show="temAntes || temDepois" class="setas">
