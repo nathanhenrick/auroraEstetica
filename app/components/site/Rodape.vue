@@ -32,9 +32,9 @@ const paginas = [
       </div>
       <div>
         <h3>Contato</h3>
-        <a v-if="whatsapp()" :href="whatsapp()!" class="item pilha"><span>WhatsApp</span><span>{{ formatar(dados.whatsapp) }}</span></a>
+        <a v-if="whatsapp()" :href="whatsapp()!" target="_blank" rel="noopener noreferrer" class="item pilha"><span>WhatsApp</span><span>{{ formatar(dados.whatsapp) }}</span></a>
         <a v-if="telefone" :href="telefone.href" class="item pilha"><span>Telefone</span><span>{{ telefone.texto }}</span></a>
-        <a v-if="instagram" :href="instagram.href" class="item pilha"><span>Instagram</span><span>@{{ instagram.handle }}</span></a>
+        <a v-if="instagram" :href="instagram.href" target="_blank" rel="noopener noreferrer" class="item pilha"><span>Instagram</span><span>@{{ instagram.handle }}</span></a>
         <a v-if="dados.email" :href="`mailto:${dados.email}`" class="item pilha"><span>E-mail</span><span>{{ dados.email }}</span></a>
         <p v-for="(h, i) in horarios" :key="i" class="hora"><template v-if="h.dia"><b>{{ h.dia }}</b><br></template>{{ h.valor }}</p>
       </div>
@@ -54,7 +54,7 @@ const paginas = [
           <p>O mapa é do Google e usa cookies.</p>
           <button type="button" class="pilula pilula--branca pilula--media" @click="aceitar">Carregar mapa</button>
         </div>
-        <a v-if="mapa" :href="mapa" class="link-linha">Abrir no Google Maps</a>
+        <a v-if="mapa" :href="mapa" target="_blank" rel="noopener noreferrer" class="link-linha">Abrir no Google Maps</a>
       </div>
     </div>
     <div class="fim">

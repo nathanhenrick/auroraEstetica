@@ -13,7 +13,7 @@ useSeo('Contato', 'Fale com a Clínica Arte Estética, em Umuarama-PR, e peça o
       <div class="bola tx-m desenha-mancha">
         <template v-if="whatsapp()">
           <p class="rotulo">WhatsApp</p>
-          <a :href="whatsapp()!" class="numero serifa">{{ formatar(dados.whatsapp) }}</a>
+          <a :href="whatsapp()!" target="_blank" rel="noopener noreferrer" class="numero serifa">{{ formatar(dados.whatsapp) }}</a>
         </template>
         <template v-else-if="telefone">
           <p class="rotulo">Telefone</p>
@@ -22,7 +22,7 @@ useSeo('Contato', 'Fale com a Clínica Arte Estética, em Umuarama-PR, e peça o
         <SiteAcao rotulo="Pedir orçamento" />
         <template v-if="instagram">
           <p class="rotulo segundo">Instagram</p>
-          <a :href="instagram.href" class="arroba serifa">@{{ instagram.handle }}</a>
+          <a :href="instagram.href" target="_blank" rel="noopener noreferrer" class="arroba serifa">@{{ instagram.handle }}</a>
         </template>
       </div>
     </section>

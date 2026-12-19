@@ -18,7 +18,12 @@ const EFEITO = { primario: 'efeito--cheio', contorno: 'efeito--contorno', branco
 
 const NuxtLink = resolveComponent('NuxtLink')
 const tag = computed(() => (props.para ? NuxtLink : 'a'))
-const atributos = computed(() => (props.para ? { to: props.para } : { href: props.href }))
+// Link externo (http/https) abre em outra aba. tel:, mailto: e rotas do site ficam como estão.
+const atributos = computed(() => {
+  if (props.para) return { to: props.para }
+  const externo = /^https?:\/\//i.test(props.href ?? '')
+  return externo ? { href: props.href, target: '_blank', rel: 'noopener noreferrer' } : { href: props.href }
+})
 </script>
 
 <template>

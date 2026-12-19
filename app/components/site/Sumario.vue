@@ -50,7 +50,7 @@ function ativar(i: number) {
               </NuxtLink>
             </h3>
             <p>{{ s.descricao }}</p>
-            <a v-if="whatsapp()" :href="whatsapp(s.mensagem_whatsapp)!" class="link-linha wa" :aria-label="`WhatsApp: pedir orçamento de ${s.titulo}`">WhatsApp</a>
+            <a v-if="whatsapp()" :href="whatsapp(s.mensagem_whatsapp)!" target="_blank" rel="noopener noreferrer" class="link-linha wa" :aria-label="`WhatsApp: pedir orçamento de ${s.titulo}`">WhatsApp</a>
           </div>
         </li>
       </ul>
