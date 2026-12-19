@@ -1,5 +1,7 @@
 const httpSeguro = (url: string | null) => (url && /^https?:\/\//i.test(url) ? url : null)
 
+const MENSAGEM_PADRAO = 'Olá! Vim pelo site da Clínica Arte Estética e gostaria de pedir um orçamento.'
+
 /** Dados de contato já prontos para a tela. O que não veio da API fica null e a tela esconde. */
 export function useContato() {
   const empresa = useEmpresaStore()
@@ -10,8 +12,9 @@ export function useContato() {
     if (d.length === 10 || d.length === 11) return `55${d}`
     return d.length >= 12 ? d : null
   })
-  const whatsapp = (mensagem?: string) =>
-    numero.value ? `https://wa.me/${numero.value}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ''}` : null
+  // Todo link de WhatsApp leva mensagem; sem uma específica do procedimento, vale a padrão.
+  const whatsapp = (mensagem?: string | null) =>
+    numero.value ? `https://wa.me/${numero.value}?text=${encodeURIComponent(mensagem || MENSAGEM_PADRAO)}` : null
 
   const formatar = (valor: string) => {
     const d = valor.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '')
