@@ -4,6 +4,7 @@ defineEmits<{ fechar: [] }>()
 
 const auth = useAuthStore()
 const rota = useRoute()
+const iniciais = computed(() => (auth.usuario?.name || 'Administrador').split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase())
 
 // Blog e Galeria ficam fora do menu: o site não usa. As telas e a API continuam existindo.
 const GRUPOS = [
@@ -101,8 +102,14 @@ async function sair() {
     </div>
 
     <div class="pe">
-      <NuxtLink to="/" class="linha">Ver o site</NuxtLink>
-      <button type="button" class="linha" @click="sair">Sair</button>
+      <span class="avatar" aria-hidden="true">{{ iniciais }}</span>
+      <div class="quem">
+        <b>{{ auth.usuario?.name || 'Administrador' }}</b>
+        <small>Painel do site</small>
+      </div>
+      <button type="button" class="sai" aria-label="Sair" @click="sair">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9" /></svg>
+      </button>
     </div>
   </aside>
 </template>
@@ -259,26 +266,59 @@ nav {
 
 .pe {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0 20px;
-}
-
-.linha {
-  display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
+  gap: 12px;
+  margin: 0 16px;
+  padding: 16px 4px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #a7075d;
+  font-size: 14px;
+  font-weight: 800;
+}
+.quem {
+  flex: 1;
+  min-width: 0;
+}
+.quem b {
+  display: block;
   color: #fff;
   font-size: 14px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quem small {
+  display: block;
+  color: #f8c7d8;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.sai {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #fff;
   cursor: pointer;
-  transition: text-underline-offset 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+  transition: background-color 0.3s;
+}
+.sai:hover {
+  background: rgba(255, 255, 255, 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -295,10 +335,6 @@ nav {
 
   .item:hover:not(.atual) {
     background: #030203;
-  }
-
-  .linha:hover {
-    text-underline-offset: 10px;
   }
 }
 
