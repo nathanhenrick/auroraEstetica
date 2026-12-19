@@ -220,7 +220,6 @@ figcaption {
 
 .seguir {
   grid-area: seguir;
-  color: #030203 !important;
 }
 
 @media (min-width: 1000px) {
