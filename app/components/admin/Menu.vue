@@ -26,7 +26,21 @@ const GRUPOS = [
   },
 ]
 
+// Grupos com mais de um item abrem e fecham no clique; o grupo da página atual já vem aberto.
+const abertos = reactive<Record<string, boolean>>({})
+const alternar = (titulo: string) => {
+  abertos[titulo] = !abertos[titulo]
+}
+
 const atual = (para: string) => (para === '/admin' ? rota.path === para : rota.path === para || rota.path.startsWith(`${para}/`))
+
+const abrirDaRota = () => {
+  for (const grupo of GRUPOS) {
+    if (grupo.itens.length > 1 && grupo.itens.some((item) => atual(item.para))) abertos[grupo.titulo] = true
+  }
+}
+abrirDaRota()
+watch(() => rota.path, abrirDaRota)
 
 async function sair() {
   await auth.sair()
@@ -44,18 +58,44 @@ async function sair() {
       </NuxtLink>
 
       <nav aria-label="Menu do painel">
-        <template v-for="grupo in GRUPOS" :key="grupo.titulo">
-          <p class="secao">{{ grupo.titulo }}</p>
-          <NuxtLink
-            v-for="item in grupo.itens"
-            :key="item.para"
-            :to="item.para"
-            class="item"
-            :class="{ atual: atual(item.para) }"
-            :aria-current="atual(item.para) ? 'page' : undefined"
-          >
-            {{ item.rotulo }}
-          </NuxtLink>
+        <template v-for="(grupo, i) in GRUPOS" :key="grupo.titulo">
+          <template v-if="grupo.itens.length === 1">
+            <NuxtLink
+              :to="grupo.itens[0].para"
+              class="item"
+              :class="{ atual: atual(grupo.itens[0].para) }"
+              :aria-current="atual(grupo.itens[0].para) ? 'page' : undefined"
+            >
+              {{ grupo.itens[0].rotulo }}
+            </NuxtLink>
+          </template>
+          <template v-else>
+            <button
+              type="button"
+              class="grupo"
+              :aria-expanded="!!abertos[grupo.titulo]"
+              :aria-controls="`grupo-${i}`"
+              @click="alternar(grupo.titulo)"
+            >
+              <span>{{ grupo.titulo }}</span>
+              <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <div :id="`grupo-${i}`" class="corpo" :class="{ aberto: abertos[grupo.titulo] }">
+              <div class="interno">
+                <NuxtLink
+                  v-for="item in grupo.itens"
+                  :key="item.para"
+                  :to="item.para"
+                  class="item sub"
+                  :class="{ atual: atual(item.para) }"
+                  :aria-current="atual(item.para) ? 'page' : undefined"
+                  :tabindex="abertos[grupo.titulo] ? undefined : -1"
+                >
+                  {{ item.rotulo }}
+                </NuxtLink>
+              </div>
+            </div>
+          </template>
         </template>
       </nav>
     </div>
@@ -140,11 +180,59 @@ nav {
   fill: rgba(255, 255, 255, 0.28);
 }
 
-.secao {
-  padding: 22px 20px 6px;
+.grupo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: #f8c7d8;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.grupo:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.seta {
+  flex: none;
+  transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.grupo[aria-expanded='true'] .seta {
+  transform: rotate(90deg);
+}
+
+.corpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.corpo.aberto {
+  grid-template-rows: 1fr;
+}
+
+.interno {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.item.sub {
+  margin-left: 14px;
+  font-size: 18px;
 }
 
 .item {
@@ -194,7 +282,18 @@ nav {
   transition: text-underline-offset 0.5s cubic-bezier(0.6, 0, 0.2, 1);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .seta,
+  .corpo {
+    transition: none;
+  }
+}
+
 @media (hover: hover) {
+  .grupo:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
   .item:hover:not(.atual) {
     background: #030203;
   }
