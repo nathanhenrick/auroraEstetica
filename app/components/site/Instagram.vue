@@ -206,8 +206,10 @@ h2 {
   padding: 0;
 }
 
-.seguir {
+.ig .seguir.seguir {
   grid-area: seguir;
+  /* O fundo da seção é quase preto: o hover preto padrão faz o botão sumir. */
+  --tinta: var(--magenta);
 }
 
 @media (min-width: 1000px) {
