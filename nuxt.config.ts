@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   // O botão do DevTools entra no fim da página e cria 24px de rolagem em desenvolvimento.
   devtools: { enabled: false },
   compatibilityDate: '2026-12-01',
-  modules: ['@pinia/nuxt', '@nuxt/image', '@nuxt/fonts', '@nuxt/a11y'],
+  modules: ['@pinia/nuxt', '@nuxt/image', '@nuxt/fonts', '@nuxt/a11y', '@vercel/analytics'],
   css: ['~/assets/scss/container.scss', '~/assets/css/main.css'],
   vite: {
     // O Sass do Bootstrap 5 ainda usa @import; os avisos são dele, não do projeto.
