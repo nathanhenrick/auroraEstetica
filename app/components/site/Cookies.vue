@@ -138,19 +138,16 @@ h2 i {
 
 .botoes .discreto {
   flex-grow: 1;
-  border-color: transparent;
-  background: transparent;
-  color: #4a4350;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  border-color: #5e07a7;
+  background: #fff;
+  color: #5e07a7;
 }
 
 @media (hover: hover) {
   .botoes .discreto:hover {
     background: #f3ebfa;
-    border-color: transparent;
-    color: #020203;
+    border-color: #5e07a7;
+    color: #47057d;
   }
 }
 
