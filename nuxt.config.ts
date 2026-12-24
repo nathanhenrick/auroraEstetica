@@ -29,10 +29,14 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'pt-BR' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#A7075D' },
+        { name: 'theme-color', content: '#5e07a7' },
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=6' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=9' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=4', sizes: '16x16 32x32 48x48' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png?v=4' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=4' },
+        { rel: 'manifest', href: '/site.webmanifest' },
       ],
     },
   },
@@ -49,8 +53,9 @@ export default defineNuxtConfig({
     processCSSVariables: true,
     defaults: { subsets: ['latin'], styles: ['normal'] },
     families: [
-      // Site público. O design usa a Bodoni Moda com o eixo óptico fixo em 18.
-      { name: 'Bodoni Moda', provider: 'google', weights: [500], styles: ['normal', 'italic'], variableAxis: { opsz: ['18'] }, global: true },
+      // Site público. O Bodoni Moda encorpada (600, eixo óptico 6): os traços finos ficam legíveis.
+      { name: 'Bodoni Moda', provider: 'google', weights: [600], styles: ['normal', 'italic'], variableAxis: { opsz: ['6'] }, global: true },
+      { name: 'Playfair Display', provider: 'google', weights: [500], styles: ['italic'], global: true },
       { name: 'Manrope', provider: 'google', weights: [500, 600, 700], global: true },
       { name: 'DM Sans', provider: 'google', weights: [400, 500, 700], global: true },
       { name: 'Lora', provider: 'google', weights: [400], global: true },

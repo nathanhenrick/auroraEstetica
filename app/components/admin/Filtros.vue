@@ -84,9 +84,9 @@ const mudar = (campo: string, evento: Event) =>
   gap: 10px;
   margin-top: 12px;
   padding: 14px;
-  border: 1px solid #ecd6e1;
+  border: 1px solid #e3d6ec;
   border-radius: 24px;
-  background: #fdf7fa;
+  background: #fbf7fd;
 }
 
 select {

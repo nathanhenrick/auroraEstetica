@@ -1,13 +1,13 @@
 /* Site público (design V3). Tudo dentro de .ae, para não mexer no painel. */
 html:has(.ae) {
-  background: #030203;
+  background: #020203;
   scroll-padding-top: 130px;
 }
 
 .ae {
-  --magenta: #a7075d;
-  --vinho: #5c0333;
-  --preto: #030203;
+  --magenta: #5e07a7;
+  --vinho: #33035c;
+  --preto: #020203;
   --serifa: 'Bodoni Moda', 'Antic Didone', serif;
   --texto: 'Manrope', sans-serif;
   --foco: var(--magenta);
@@ -57,7 +57,7 @@ html:has(.ae) {
 .ae .serifa {
   font-family: var(--serifa);
   font-weight: 500;
-  font-variation-settings: 'opsz' 18;
+  font-variation-settings: 'opsz' 6;
 }
 
 .ae h1,
@@ -104,7 +104,7 @@ html:has(.ae) {
   background-color: var(--preto);
   background-image:
     linear-gradient(112deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.075) 46%, rgba(255, 255, 255, 0) 60%),
-    radial-gradient(ellipse 60% 55% at 92% 0%, rgba(167, 7, 93, 0.28), rgba(167, 7, 93, 0) 70%);
+    radial-gradient(ellipse 60% 55% at 92% 0%, rgba(94, 7, 167, 0.28), rgba(94, 7, 167, 0) 70%);
   color: #fff;
 }
 
@@ -428,7 +428,7 @@ html:has(.ae) {
 .ae :is(.tx-m, .tx-d, .tx-k, .tx-s)::selection,
 .ae :is(.tx-m, .tx-d, .tx-k, .tx-s) *::selection {
   background: #fff;
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 /* A foto do topo da home sobe em arco ao abrir a página, como as outras fotos ao entrar na tela. */
@@ -486,7 +486,7 @@ html:has(.ae) {
   }
 
   .ae :is(.arroba, .numero):hover {
-    color: #f18aac;
+    color: #d88af1;
   }
 }
 
@@ -503,11 +503,11 @@ html:has(.ae) {
   font-family: var(--serifa);
   font-style: italic;
   font-size: 1.08em;
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 .ae :is(.tx-m, .tx-d, .tx-k, .tx-s) .rico em {
-  color: #f8c7d8;
+  color: #ebc7f8;
 }
 
 .ae .rico u,

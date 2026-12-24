@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Clínica Arte Estética | Início' })
+useHead({ title: 'Clínica Aurora Estética | Início' })
 
 type Dados = Record<string, unknown>
 
@@ -101,7 +101,7 @@ h2,
 }
 
 i {
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 .topo {
@@ -129,10 +129,10 @@ h1 {
   gap: 4px 12px;
   align-content: start;
   padding: 16px 20px;
-  border: 1px solid #ecd6e1;
+  border: 1px solid #e3d6ec;
   border-radius: 26px;
   background: #fff;
-  color: #030203;
+  color: #020203;
   text-decoration: none;
   transition:
     background-color 0.5s var(--curva),
@@ -156,7 +156,7 @@ h1 {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: center;
-  color: #a7075d;
+  color: #5e07a7;
   font-size: 40px;
   font-style: italic;
   line-height: 1;
@@ -168,7 +168,7 @@ h1 {
   overflow: hidden;
   padding: 20px 24px;
   border-radius: 26px;
-  background: #a7075d url('/design/grao-escuro.svg');
+  background: #5e07a7 url('/design/grao-escuro.svg');
   color: #fff;
 }
 
@@ -183,7 +183,7 @@ h2 {
 }
 
 h2 i {
-  color: #f8c7d8;
+  color: #ebc7f8;
 }
 
 ul {
@@ -213,17 +213,17 @@ li a {
 
 @media (hover: hover) {
   .atalho:hover {
-    background: #030203;
-    border-color: #030203;
+    background: #020203;
+    border-color: #020203;
     color: #fff;
   }
 
   .atalho:hover .numero {
-    color: #f18aac;
+    color: #d88af1;
   }
 
   li a:hover {
-    color: #f8c7d8;
+    color: #ebc7f8;
     border-color: #fff;
   }
 }

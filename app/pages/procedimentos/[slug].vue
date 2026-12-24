@@ -79,7 +79,7 @@ useSeo(servico.titulo, servico.descricao)
 .abre { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 28px var(--lado) 84px; }
 .txt { min-width: 0; }
 .volta { font-size: 15px; }
-h1 { margin-top: 14px !important; font-size: clamp(34px, 11.8vw, 60px); line-height: 1.04; letter-spacing: -0.015em; color: #a7075d; }
+h1 { margin-top: 14px !important; font-size: clamp(34px, 11.8vw, 60px); line-height: 1.04; letter-spacing: -0.015em; color: #5e07a7; }
 h1.it { font-style: italic; }
 .txt h2 { margin: 26px 0 10px; font-size: 28px; }
 .txt p { max-width: 520px; font-size: 17px; line-height: 1.65; }
@@ -94,12 +94,12 @@ li .serifa { font-style: italic; font-size: 28px; line-height: 1.2; }
 
 .depois { padding: 84px var(--lado) 56px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
 .depois h2 { margin-top: 18px; font-size: clamp(34px, 10vw, 46px); line-height: 1.05; }
-.depois h2 i { color: #a7075d; }
-.outros { list-style: none; margin: 0; padding: 0; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid #030203; }
-.outros li { display: block; padding: 0; border-top: 1px solid #030203; }
+.depois h2 i { color: #5e07a7; }
+.outros { list-style: none; margin: 0; padding: 0; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid #020203; }
+.outros li { display: block; padding: 0; border-top: 1px solid #020203; }
 .outros a { display: flex; align-items: center; min-height: 68px; padding: 12px 8px; font-style: italic; font-size: clamp(23px, 6.6vw, 30px); line-height: 1.12; color: inherit; text-decoration: none; overflow-wrap: anywhere; transition: color .5s cubic-bezier(.6,0,.2,1), background-color .5s cubic-bezier(.6,0,.2,1); }
-.outros a:focus-visible { color: #a7075d; }
-@media (hover: hover) { .outros a:hover { color: #a7075d; background-color: rgba(241, 138, 172, 0.16); } }
+.outros a:focus-visible { color: #5e07a7; }
+@media (hover: hover) { .outros a:hover { color: #5e07a7; background-color: rgba(216, 138, 241, 0.16); } }
 
 @media (min-width: 1000px) {
   .abre { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 70px; align-items: center; padding: 80px var(--lado) 150px; }
@@ -115,7 +115,7 @@ li .serifa { font-style: italic; font-size: 28px; line-height: 1.2; }
   .depois { padding: 150px var(--lado) 100px; }
   .depois h2 { font-size: calc(72 * var(--u)); }
   .outros { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; border-bottom: 0; }
-  .outros li { border-top: 0; border-bottom: 1px solid #030203; }
+  .outros li { border-top: 0; border-bottom: 1px solid #020203; }
   .outros a { min-height: 84px; font-size: 34px; padding: 14px 12px; }
 }
 </style>

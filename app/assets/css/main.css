@@ -1,14 +1,14 @@
 /* Tokens e base do design aprovado (design/DESIGN.md). */
 :root {
-  --roxo: #a7075d;
-  --roxo-medio: #7d0545;
-  --roxo-escuro: #7d0545;
-  --tinta: #2c1420;
-  --suave: #5c3f4e;
-  --lilas: #faebf3;
-  --linha: #ecd6e1;
-  --linha-forte: #d4b0c2;
-  --foto-vazia: #efdde6;
+  --roxo: #5e07a7;
+  --roxo-medio: #47057d;
+  --roxo-escuro: #47057d;
+  --tinta: #22142c;
+  --suave: #4f3f5c;
+  --lilas: #f3ebfa;
+  --linha: #e3d6ec;
+  --linha-forte: #c5b0d4;
+  --foto-vazia: #e8ddef;
   --foco: var(--roxo);
   --serif: 'Lora', Georgia, serif;
   --altura-topo: 65px;
@@ -23,7 +23,7 @@
 
 html {
   background: var(--roxo-escuro);
-  -webkit-tap-highlight-color: rgba(167, 7, 93, 0.14);
+  -webkit-tap-highlight-color: rgba(94, 7, 167, 0.14);
   scroll-padding-top: 82px;
 }
 
@@ -142,31 +142,41 @@ html:not(.com-animacao) [data-aos] {
   transition: none !important;
 }
 
-/* Barra de rolagem nas cores da clínica. */
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
-}
+/* Barra de rolagem (só no computador): fina, nas cores da clínica e quase invisível até a página rolar. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
 
-::-webkit-scrollbar-track {
-  background: var(--lilas);
-}
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: var(--roxo);
-  border: 3px solid var(--lilas);
-  border-radius: 999px;
-}
+  ::-webkit-scrollbar-thumb {
+    background: rgba(94, 7, 167, 0.35);
+    border-radius: 999px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--roxo-escuro);
-}
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--roxo);
+  }
 
-/* Firefox não conhece ::-webkit-scrollbar. */
-@supports not selector(::-webkit-scrollbar) {
-  * {
-    scrollbar-color: var(--roxo) var(--lilas);
-    scrollbar-width: thin;
+  /* Chrome e Edge novos usam as propriedades padrão; o Firefox só conhece estas. */
+  @supports (scrollbar-width: thin) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(94, 7, 167, 0.35) transparent;
+    }
+  }
+
+  /* Enquanto rola, a barra fica na cor cheia; parada, volta a discreta (classe em plugins/rolagem.client.ts). */
+  html.rolando * {
+    scrollbar-color: var(--roxo) transparent;
+  }
+
+  html.rolando ::-webkit-scrollbar-thumb {
+    background: var(--roxo);
   }
 }
 
@@ -302,7 +312,7 @@ a.sublinhado:focus-visible {
 
   .efeito:hover {
     translate: 0 -2px;
-    box-shadow: 0 8px 18px rgba(44, 20, 32, 0.24);
+    box-shadow: 0 8px 18px rgba(34, 20, 44, 0.24);
   }
 
   .efeito.efeito--cheio:hover {
@@ -360,7 +370,7 @@ a.sublinhado:focus-visible {
 
 @media (hover: hover) {
   [data-inclinar]:hover {
-    box-shadow: 0 4px 12px rgba(44, 20, 32, 0.08);
+    box-shadow: 0 4px 12px rgba(34, 20, 44, 0.08);
     border-color: var(--linha-forte);
   }
 }
@@ -378,7 +388,7 @@ html [data-inclinar][data-inclinar][data-inclinar].inclinando {
     calc(var(--borda-x) * 0.33) calc(var(--borda-y) * 0.33) 0 rgba(255, 255, 255, 0.55),
     calc(var(--borda-x) * 0.66) calc(var(--borda-y) * 0.66) 0 rgba(255, 255, 255, 0.4),
     var(--borda-x) var(--borda-y) 0 rgba(170, 182, 200, 0.28),
-    0 10px 22px rgba(44, 20, 32, 0.1);
+    0 10px 22px rgba(34, 20, 44, 0.1);
   transition:
     transform 0.15s ease-out,
     translate 0.25s ease,
@@ -401,5 +411,14 @@ html [data-inclinar][data-inclinar][data-inclinar].voltando {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* Barra da página (computador): sempre visível, na cor da clínica. Vem por último para valer sobre a discreta. */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  html.rolando {
+    scrollbar-width: auto;
+    scrollbar-color: #5e07a7 #fff;
   }
 }

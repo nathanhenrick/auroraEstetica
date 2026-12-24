@@ -21,7 +21,7 @@ watch(() => rota.fullPath, () => (aberto.value = false))
         Menu
       </button>
       <NuxtLink to="/">
-        <SiteLogoEscrita class="logo-barra" aria-label="Clínica Arte Estética, ver o site" />
+        <SiteLogoEscrita class="logo-barra" aria-label="Clínica Aurora Estética, ver o site" />
       </NuxtLink>
     </header>
 
@@ -42,12 +42,10 @@ watch(() => rota.fullPath, () => (aberto.value = false))
   margin: 0 auto;
 }
 
-.logo-barra :deep(path[fill='#030203']) {
-  fill: #fff;
-}
-
-.logo-barra :deep(path[fill='#B5AEB2']) {
-  fill: rgba(255, 255, 255, 0.28);
+.logo-barra {
+  --logo-marca: #fff;
+  --logo-apoio: rgba(255, 255, 255, 0.55);
+  --logo-texto: #fff;
 }
 
 .painel {
@@ -73,7 +71,7 @@ watch(() => rota.fullPath, () => (aberto.value = false))
   justify-items: center;
   height: 52px;
   padding: 0 12px;
-  background: #a7075d url('/design/grao-escuro.svg');
+  background: #5e07a7 url('/design/grao-escuro.svg');
 }
 
 .barra img {
@@ -118,8 +116,8 @@ watch(() => rota.fullPath, () => (aberto.value = false))
   margin: 0 auto 18px;
   padding: 10px 18px;
   border-radius: 999px;
-  background: #f8c7d8;
-  color: #030203;
+  background: #ebc7f8;
+  color: #020203;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;

@@ -57,7 +57,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', marcarAtivo)
 })
 
-useSeo('Procedimentos', 'Harmonização facial e procedimentos estéticos em Umuarama. A indicação de cada procedimento é feita em avaliação.')
+useSeo('Procedimentos', 'Harmonização facial e procedimentos estéticos em Pérola. A indicação de cada procedimento é feita em avaliação.')
 </script>
 
 <template>
@@ -138,7 +138,7 @@ h1 { position: relative; font-size: min(12.4vw, 110px); line-height: 1.02; white
 .m3 .img, .m7 .img { border-radius: 999px 0; }
 .txt { position: relative; z-index: 1; min-width: 0; }
 .conta { display: none; }
-.txt h2 { font-size: clamp(30px, 11vw, 43px); line-height: 1.22; color: #a7075d; }
+.txt h2 { font-size: clamp(30px, 11vw, 43px); line-height: 1.22; color: #5e07a7; }
 .txt h2 { position: relative; margin-top: -30px; }
 h2.it { font-style: italic; }
 .etiqueta { background: #fff url('/design/grao-claro.svg'); -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 0 22px 0 0; padding: 0 8px 0 0; }
@@ -147,7 +147,7 @@ h2.it { font-style: italic; }
 
 .mais { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 34px var(--lado) 40px; }
 .mais p { font-size: 15px; font-weight: 700; }
-.mais button { min-height: 52px; padding: 0 34px; border-radius: 999px; background: #fff; color: #a7075d; border: 1px solid #a7075d; font-size: 15px; font-weight: 700; cursor: pointer; }
+.mais button { min-height: 52px; padding: 0 34px; border-radius: 999px; background: #fff; color: #5e07a7; border: 1px solid #5e07a7; font-size: 15px; font-weight: 700; cursor: pointer; }
 .aviso { margin: 32px var(--lado) 0 !important; }
 
 @media (min-width: 1000px) {

@@ -18,7 +18,7 @@ const titulo = `${criando ? `Nov${recurso.genero}` : 'Editar'} ${recurso.singula
 const { chamar } = useApiAdmin()
 const aviso = useAviso()
 
-useHead({ title: `Clínica Arte Estética | ${titulo}` })
+useHead({ title: `Clínica Aurora Estética | ${titulo}` })
 
 const campos = ref<CampoFormulario[]>(recurso.campos)
 const valores = ref<Valores>(valoresIniciais(recurso.campos))

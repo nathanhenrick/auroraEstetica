@@ -53,7 +53,7 @@ table {
 th,
 td {
   padding: 10px 8px;
-  border-bottom: 1px solid #f1e4ea;
+  border-bottom: 1px solid #ece4f1;
   text-align: left;
   vertical-align: middle;
 }
@@ -62,7 +62,7 @@ th {
   padding-bottom: 12px;
   font-size: 13px;
   font-weight: 700;
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 .meio {
@@ -80,7 +80,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background: #fdf2f6;
+  background: #faf2fd;
 }
 
 tbody tr:last-child td {
@@ -123,7 +123,7 @@ img {
   tbody tr:hover {
     margin-bottom: 8px;
     padding: 16px 18px;
-    border: 1px solid #ecd6e1;
+    border: 1px solid #e3d6ec;
     border-radius: 24px;
     background: #fff;
   }

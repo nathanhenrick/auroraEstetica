@@ -21,10 +21,10 @@ useSeo('Início', () => textos.dados.hero_texto)
 <template>
   <div>
     <section class="hero tx-m">
-      <div class="arte serifa desenha-letra" aria-hidden="true">ARTE</div>
+      <div class="arte serifa desenha-letra" aria-hidden="true">AURORA</div>
       <div class="anel desenha-traco" aria-hidden="true" />
       <div class="retrato">
-        <SiteFoto class="img desenha-foto" :src="textos.dados.hero_foto_url" ilustrativa="/design/retrato.jpg" alt="retrato" prioridade sizes="300px md:450px" />
+        <SiteFoto class="img desenha-foto" :src="textos.dados.hero_foto_url" ilustrativa="/design/retrato-3.jpg" alt="retrato" prioridade sizes="300px md:450px" />
         <img class="ramo" src="/design/ramo-claro.svg" alt="" width="250" height="168">
       </div>
       <div class="chamada-hero sobe-em-fila">
@@ -32,7 +32,7 @@ useSeo('Início', () => textos.dados.hero_texto)
         <p>{{ textos.dados.hero_texto }}</p>
         <div class="botao-cidade">
           <SiteAcao rotulo="Pedir orçamento no WhatsApp" />
-          <p class="cidade">Umuarama, Paraná</p>
+          <p class="cidade">Pérola, Paraná</p>
         </div>
       </div>
     </section>
@@ -41,11 +41,11 @@ useSeo('Início', () => textos.dados.hero_texto)
     <SiteSumario />
 
     <section class="quinze tx-d">
-      <div class="num serifa" aria-hidden="true">15</div>
+      <div class="num serifa" aria-hidden="true">7</div>
       <SiteFoto class="img" :src="textos.dados.atendimento_foto_url" ilustrativa="/design/atendimento.jpg" alt="atendimento" sizes="260px md:410px" />
       <div class="txt">
         <h2>Um cuidado pensado para você <i>continuar sendo você</i></h2>
-        <p>São mais de 15 anos de harmonização facial e procedimentos estéticos em Umuarama.</p>
+        <p>São 7 anos de harmonização facial e procedimentos estéticos em Pérola.</p>
         <Botao para="/sobre" class="pilula pilula--branca">Conhecer a clínica</Botao>
       </div>
     </section>
@@ -72,7 +72,7 @@ useSeo('Início', () => textos.dados.hero_texto)
 
 <style scoped>
 .hero { position: relative; overflow: hidden; padding: 0 var(--lado) 52px; min-height: calc(100svh - 109px); }
-.arte { text-align: center; font-size: min(34.4vw, 260px); line-height: 1; letter-spacing: -0.02em; margin: 0 calc(-1 * var(--lado)); padding-top: 6px; }
+.arte { text-align: center; font-size: min(22vw, 167px); line-height: 1; letter-spacing: -0.02em; margin: 0 calc(-1 * var(--lado)); padding-top: 6px; }
 .anel { position: absolute; left: -40px; top: 70px; width: 520px; height: 520px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.55); pointer-events: none; }
 .retrato { position: relative; margin: -34px auto 0; width: min(292px, 82%); }
 .retrato .img { width: 100%; aspect-ratio: 292 / 400; border-radius: 999px; }
@@ -85,7 +85,7 @@ h1 { font-size: clamp(34px, 11vw, 56px); line-height: 1.06; }
 .cidade { display: none; }
 
 .quinze { position: relative; overflow: hidden; padding: 0 var(--lado) 64px; }
-.quinze .num { position: absolute; right: 42px; top: 356px; font-size: min(54vw, 210px); line-height: 1; font-style: italic; color: #a7075d; letter-spacing: -0.06em; }
+.quinze .num { position: absolute; right: 42px; top: 356px; font-size: min(54vw, 210px); line-height: 1; font-style: italic; color: #5e07a7; letter-spacing: -0.06em; }
 .quinze .img { width: min(250px, 72%); height: 360px; border-radius: 0 0 999px 999px; }
 .quinze .txt { position: relative; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; padding-top: 222px; }
 .quinze h2 { font-size: clamp(34px, 11vw, 56px); line-height: 1.08; }
@@ -94,12 +94,12 @@ h1 { font-size: clamp(34px, 11vw, 56px); line-height: 1.06; }
 
 .faq { padding: 64px var(--lado) 84px; display: grid; grid-template-columns: minmax(0, 1fr); }
 .faq h2 { font-size: clamp(42px, 13.3vw, 64px); line-height: 0.98; letter-spacing: -0.015em; }
-.faq h2 i { color: #a7075d; }
+.faq h2 i { color: #5e07a7; }
 .todas { padding: 22px 0 28px; }
 
 @media (min-width: 1000px) {
   .hero { --u: min(1px, 0.078125vw, calc((100svh - 72px) / 900)); height: calc(100svh - 72px); min-height: 560px; padding: 0; }
-  .arte { position: absolute; left: 0; right: 0; top: calc(-38 * var(--u)); margin: 0; padding: 0; font-size: min(calc(468 * var(--u)), 36.5vw); }
+  .arte { position: absolute; left: 0; right: 0; top: calc(30 * var(--u)); margin: 0; padding: 0; font-size: min(calc(296 * var(--u)), 23vw); }
   .anel { left: 50%; top: calc(120 * var(--u)); margin-left: calc(-330 * var(--u)); width: calc(980 * var(--u)); height: calc(980 * var(--u)); }
   .retrato { position: absolute; margin: 0; right: calc(118 * var(--u)); top: calc(330 * var(--u)); width: calc(390 * var(--u)); }
   .retrato .img { aspect-ratio: 436 / 586; }

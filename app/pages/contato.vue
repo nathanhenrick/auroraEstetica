@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { whatsapp, formatar, dados, telefone, instagram, temWhatsapp } = useContato()
-useSeo('Contato', 'Fale com a Clínica Arte Estética, em Umuarama-PR, e peça o seu orçamento.')
+useSeo('Contato', 'Fale com a Clínica Aurora Estética, em Pérola-PR, e peça o seu orçamento.')
 </script>
 
 <template>
@@ -34,7 +34,7 @@ useSeo('Contato', 'Fale com a Clínica Arte Estética, em Umuarama-PR, e peça o
 .abre { padding: 32px var(--lado) 30px; overflow: hidden; text-align: center; }
 .anel, .ramo { display: none; }
 h1 { font-size: clamp(48px, 17.4vw, 88px); line-height: 0.96; }
-h1 i { color: #a7075d; }
+h1 i { color: #5e07a7; }
 .intro { margin: 22px 0 34px !important; font-size: 17px; line-height: 1.6; }
 .bola { margin: 0 calc(-1 * var(--lado)) -30px; padding: 62px 20px 78px; border-radius: 50% 50% 0 0 / 90px 90px 0 0; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center; }
 .rotulo { font-size: 15px; font-weight: 600; }
@@ -44,7 +44,7 @@ h1 i { color: #a7075d; }
 
 @media (min-width: 1000px) {
   .abre { position: relative; padding: calc(96 * var(--u)) var(--lado) 0; }
-  .anel { display: block; position: absolute; left: 50%; top: calc(-260 * var(--u)); translate: -50% 0; width: calc(948 * var(--u)); height: calc(948 * var(--u)); border-radius: 50%; border: 1px solid #a7075d; pointer-events: none; }
+  .anel { display: block; position: absolute; left: 50%; top: calc(-260 * var(--u)); translate: -50% 0; width: calc(948 * var(--u)); height: calc(948 * var(--u)); border-radius: 50%; border: 1px solid #5e07a7; pointer-events: none; }
   h1 { position: relative; font-size: calc(100 * var(--u)); line-height: 0.98; letter-spacing: -0.02em; }
   .intro { position: relative; margin: 30px auto 56px !important; max-width: 460px; font-size: calc(19 * var(--u)); line-height: 1.65; }
   .bola { position: relative; width: min(100%, calc(920 * var(--u))); margin: 0 auto; border-radius: 999px 999px 0 0; padding: calc(120 * var(--u)) 40px calc(100 * var(--u)); gap: 28px; }

@@ -58,7 +58,7 @@ onBeforeUnmount(() => {
 .passo:nth-child(2) { padding-left: 34px; }
 .passo:nth-child(3) { padding-left: 12px; }
 .frase { font-size: min(49px, 12.4vw); line-height: 1.08; }
-.passo:nth-child(2) .frase { font-size: min(49px, 11.2vw); font-style: italic; color: #a7075d; }
+.passo:nth-child(2) .frase { font-size: min(49px, 11.2vw); font-style: italic; color: #5e07a7; }
 .explica { font-size: 16px; line-height: 1.5; max-width: 230px; }
 .palavra { display: inline-block; white-space: nowrap; }
 .letra { display: inline-block; }

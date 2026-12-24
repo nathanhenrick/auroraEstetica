@@ -87,7 +87,7 @@ const secoes = computed(() => {
 }
 
 h1 {
-  color: #030203;
+  color: #020203;
   font-size: clamp(38px, 5vw, 52px);
   line-height: 1.04;
 }
@@ -96,7 +96,7 @@ fieldset {
   min-width: 0;
   margin: 0 0 18px;
   padding: 28px;
-  border: 1px solid #ecd6e1;
+  border: 1px solid #e3d6ec;
   border-radius: 32px;
   background: #fff;
 }
@@ -107,7 +107,7 @@ legend {
   width: 100%;
   margin-bottom: 20px;
   padding: 0;
-  color: #a7075d;
+  color: #5e07a7;
   font-family: 'Bodoni Moda', serif;
   font-size: 30px;
   font-style: italic;
@@ -154,16 +154,16 @@ legend + .grade {
   gap: 6px;
   min-height: 46px;
   padding: 6px 24px;
-  border: 1px solid #d6cdd5;
+  border: 1px solid #cfcdd6;
   border-radius: 999px;
-  color: #030203;
+  color: #020203;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
 }
 
 .cancelar:hover {
-  background: #f7f4f7;
+  background: #f4f4f7;
 }
 
 .roda {
@@ -177,7 +177,7 @@ legend + .grade {
 
 .esqueleto {
   border-radius: 6px;
-  background: linear-gradient(90deg, #eee9ee 25%, #f8f6f8 50%, #eee9ee 75%);
+  background: linear-gradient(90deg, #e9e9ee 25%, #f6f6f8 50%, #e9e9ee 75%);
   background-size: 200% 100%;
   animation: brilho 1.4s infinite;
 }

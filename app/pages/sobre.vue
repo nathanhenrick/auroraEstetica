@@ -14,7 +14,7 @@ useSeo('Sobre', () => textos.dados.sobre_descricao.replace(/<[^>]+>/g, ' ').repl
         <SiteAcao rotulo="Pedir orçamento no WhatsApp" tom="preta" />
       </div>
       <div class="palco tx-m">
-        <SiteFoto class="img" :src="textos.dados.sobre_foto_url" ilustrativa="/design/retrato.jpg" alt="retrato" prioridade sizes="300px md:410px" />
+        <SiteFoto class="img" :src="textos.dados.sobre_foto_url" ilustrativa="/design/retrato-3.jpg" alt="retrato" prioridade sizes="300px md:410px" />
       </div>
     </section>
 
@@ -49,18 +49,18 @@ useSeo('Sobre', () => textos.dados.sobre_descricao.replace(/<[^>]+>/g, ' ').repl
 .abre { position: relative; overflow: hidden; padding: 40px var(--lado) 0; }
 .aro, .magenta { display: none; }
 h1 { font-size: clamp(40px, 13.6vw, 72px); line-height: 1; }
-h1 :deep(em) { display: block; color: #a7075d; }
+h1 :deep(em) { display: block; color: #5e07a7; }
 .intro { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; padding-top: 26px; }
 .capitular { font-size: 17px; line-height: 1.6; display: flow-root; }
 .capitular :deep(:is(ul, ol)) { clear: both; }
-.capitular :deep(p:first-child)::first-letter { float: left; font-family: var(--serifa); font-size: 84px; line-height: 0.82; padding: 5px 10px 0 0; color: #a7075d; }
+.capitular :deep(p:first-child)::first-letter { float: left; font-family: var(--serifa); font-size: 84px; line-height: 0.82; padding: 5px 10px 0 0; color: #5e07a7; }
 .palco { margin: 38px calc(-1 * var(--lado)) 0; padding: 44px var(--lado) 0; display: flex; justify-content: center; }
 .palco .img { width: min(300px, 100%); height: 420px; border-radius: 999px 999px 0 0; }
 
 .historia { padding: 64px var(--lado); }
 .historia > img { display: block; width: 150px; height: auto; margin: 0 auto; }
 .historia h2 { margin-top: 24px; font-size: clamp(38px, 12.3vw, 64px); line-height: 1.04; }
-.historia h2 :deep(em) { color: #a7075d; }
+.historia h2 :deep(em) { color: #5e07a7; }
 .historia .relato { margin-top: 22px; font-size: 25px; line-height: 1.4; font-style: italic; }
 
 .atende { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 86px var(--lado) 48px; }
@@ -72,7 +72,7 @@ h1 :deep(em) { display: block; color: #a7075d; }
 
 @media (min-width: 1000px) {
   .abre { min-height: calc(720 * var(--u)); padding: calc(90 * var(--u)) var(--lado) 48px; }
-  .aro { display: block; position: absolute; left: calc(715 * var(--u)); top: calc(30 * var(--u)); width: calc(670 * var(--u)); height: calc(670 * var(--u)); border-radius: 50%; border: 1px solid #a7075d; pointer-events: none; }
+  .aro { display: block; position: absolute; left: calc(715 * var(--u)); top: calc(30 * var(--u)); width: calc(670 * var(--u)); height: calc(670 * var(--u)); border-radius: 50%; border: 1px solid #5e07a7; pointer-events: none; }
   .magenta { display: block; position: absolute; left: calc(1010 * var(--u)); right: 0; top: calc(360 * var(--u)); bottom: 0; }
   h1 { position: relative; font-size: calc(114 * var(--u)); letter-spacing: -0.02em; }
   .intro { position: relative; width: calc(400 * var(--u)); min-width: 330px; padding-top: calc(90 * var(--u)); }

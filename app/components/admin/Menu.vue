@@ -55,7 +55,7 @@ async function sair() {
       <button type="button" class="fechar" @click="$emit('fechar')">Fechar</button>
 
       <NuxtLink to="/admin" class="logo">
-        <SiteLogoEscrita aria-label="Clínica Arte Estética" />
+        <SiteLogoEscrita aria-label="Clínica Aurora Estética" />
       </NuxtLink>
 
       <nav aria-label="Menu do painel">
@@ -129,7 +129,7 @@ async function sair() {
   width: 270px;
   padding: 24px 18px 28px;
   overflow-y: auto;
-  background: #a7075d url('/design/grao-escuro.svg');
+  background: #5e07a7 url('/design/grao-escuro.svg');
   color: #fff;
   transform: translateX(-100%);
   visibility: hidden;
@@ -179,12 +179,10 @@ nav {
   height: auto;
 }
 
-.logo :deep(path[fill='#030203']) {
-  fill: #fff;
-}
-
-.logo :deep(path[fill='#B5AEB2']) {
-  fill: rgba(255, 255, 255, 0.28);
+.logo {
+  --logo-marca: #fff;
+  --logo-apoio: rgba(255, 255, 255, 0.55);
+  --logo-texto: #fff;
 }
 
 .grupo {
@@ -197,7 +195,7 @@ nav {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #f8c7d8;
+  color: #ebc7f8;
   font-size: 13px;
   font-weight: 700;
   text-align: left;
@@ -261,7 +259,7 @@ nav {
 
 .item.atual {
   background: #fff;
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 .pe {
@@ -281,7 +279,7 @@ nav {
   aspect-ratio: 1;
   border-radius: 50%;
   background: #fff;
-  color: #a7075d;
+  color: #5e07a7;
   font-size: 14px;
   font-weight: 800;
 }
@@ -299,7 +297,7 @@ nav {
 }
 .quem small {
   display: block;
-  color: #f8c7d8;
+  color: #ebc7f8;
   font-size: 12px;
   white-space: nowrap;
 }
@@ -334,7 +332,7 @@ nav {
   }
 
   .item:hover:not(.atual) {
-    background: #030203;
+    background: #020203;
   }
 }
 

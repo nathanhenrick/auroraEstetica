@@ -26,7 +26,7 @@ import type { DocumentoLegal } from '~/types'
 <style scoped>
 .legal { padding: 56px var(--lado) 72px; }
 .legal > * { max-width: 760px; margin-inline: auto; }
-h1 { font-size: clamp(38px, 7vw, 72px); line-height: 1.04; color: #a7075d; font-style: italic; }
+h1 { font-size: clamp(38px, 7vw, 72px); line-height: 1.04; color: #5e07a7; font-style: italic; }
 .intro { margin-top: 22px !important; font-size: 19px; line-height: 1.6; }
 section { margin-top: 44px; }
 h2 { font-size: clamp(25px, 3vw, 32px); line-height: 1.2; }

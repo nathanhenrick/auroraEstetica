@@ -40,7 +40,7 @@ const pausado = ref(false)
   border: 0;
   border-radius: 50%;
   background: none;
-  color: #a7075d;
+  color: #5e07a7;
   opacity: 0.65;
   cursor: pointer;
   transition: opacity 0.25s ease-out;
@@ -57,7 +57,7 @@ const pausado = ref(false)
 
 .letreiro {
   overflow: hidden;
-  border-bottom: 1px solid #030203;
+  border-bottom: 1px solid #020203;
   padding: 16px 0;
 }
 

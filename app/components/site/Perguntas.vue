@@ -5,20 +5,31 @@ defineProps<{ itens: Pergunta[] }>()
 
 // O <details> abre e fecha de uma vez; aqui a altura acompanha, com a mesma curva do resto do site.
 const andando = new WeakMap<HTMLElement, Animation>()
+// Só uma resposta aberta por vez.
 function alternar(e: MouseEvent) {
   const d = (e.currentTarget as HTMLElement).parentElement as HTMLDetailsElement
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const abrir = !d.open || d.classList.contains('fechando')
+  const outras = abrir ? [...(d.parentElement?.querySelectorAll('details[open]') ?? [])].filter((o) => o !== d) as HTMLDetailsElement[] : []
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    outras.forEach((o) => (o.open = false))
+    return
+  }
   e.preventDefault()
+  outras.filter((o) => !o.classList.contains('fechando')).forEach((o) => mover(o, false))
+  mover(d, abrir)
+}
+
+function mover(d: HTMLDetailsElement, abrir: boolean) {
+  const resumo = d.querySelector('summary') as HTMLElement
   const de = d.offsetHeight
   andando.get(d)?.cancel()
-  const abrir = !d.open || d.classList.contains('fechando')
   d.classList.toggle('fechando', !abrir)
   let para: number
   if (abrir) {
     d.open = true
     para = d.offsetHeight
   } else {
-    para = (e.currentTarget as HTMLElement).offsetHeight + (d.offsetHeight - d.clientHeight)
+    para = resumo.offsetHeight + (d.offsetHeight - d.clientHeight)
   }
   d.style.overflow = 'hidden'
   const a = d.animate([{ height: `${de}px` }, { height: `${para}px` }], {
@@ -51,11 +62,11 @@ function alternar(e: MouseEvent) {
 
 <style scoped>
 .lista {
-  border-bottom: 1px solid #030203;
+  border-bottom: 1px solid #020203;
 }
 
 .fq {
-  border-top: 1px solid #030203;
+  border-top: 1px solid #020203;
 }
 
 summary {
@@ -83,7 +94,7 @@ summary span:first-child {
 
 summary:hover span:first-child,
 .fq[open]:not(.fechando) summary span:first-child {
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 .fq-x {
@@ -101,7 +112,7 @@ summary:hover span:first-child,
   top: 8.5px;
   width: 18px;
   height: 1px;
-  background: #a7075d;
+  background: #5e07a7;
   transition: transform 0.35s;
 }
 

@@ -3,7 +3,7 @@ const { dados } = useContato()
 
 const documento = computed(() => ({
   titulo: 'Termos de uso',
-  descricao: 'Condições para usar o site da Clínica Arte Estética.',
+  descricao: 'Condições para usar o site da Clínica Aurora Estética.',
   resumo: [],
   secoes: [
     { titulo: 'O que é este site', blocos: [{ p: `Este site apresenta ${dados.value.nome}${dados.value.cnpj ? `, CNPJ ${dados.value.cnpj}` : ''}, e os canais para falar com a clínica. Não há venda, pagamento ou agendamento automático por aqui.` }] },

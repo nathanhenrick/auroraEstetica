@@ -3,10 +3,23 @@ const rota = useRoute()
 
 // A navbar encolhe quando a página rola. Dois limites diferentes, para não ficar indo e voltando.
 const encolhida = ref(false)
+// Some ao rolar para baixo e volta ao rolar para cima. No topo da página fica sempre visível.
+const escondida = ref(false)
+const topo = ref<HTMLElement | null>(null)
+let ultimo = 0
 function aoRolar() {
-  encolhida.value = window.scrollY > (encolhida.value ? 8 : 40)
+  const y = window.scrollY
+  encolhida.value = y > (encolhida.value ? 8 : 40)
+  const delta = y - ultimo
+  if (y < 120) escondida.value = false
+  else if (Math.abs(delta) > 6) {
+    // Com o foco dentro da barra (teclado), ela não some.
+    escondida.value = delta > 0 && !topo.value?.contains(document.activeElement)
+  }
+  if (Math.abs(delta) > 6 || y < 120) ultimo = y
 }
 onMounted(() => {
+  ultimo = window.scrollY
   aoRolar()
   window.addEventListener('scroll', aoRolar, { passive: true })
 })
@@ -31,8 +44,8 @@ const larguras = [
 </script>
 
 <template>
-  <header class="topo-site" :class="{ encolhida }">
-    <NuxtLink to="/" class="marca" aria-label="Clínica Arte Estética, ir para o início"><SiteLogoEscrita /></NuxtLink>
+  <header ref="topo" class="topo-site" :class="{ encolhida, escondida }" @focusin="escondida = false">
+    <NuxtLink to="/" class="marca" aria-label="Clínica Aurora Estética, ir para o início"><SiteLogoEscrita compacto /></NuxtLink>
     <SiteAcao class="orcamento curto" rotulo="Orçamento" tom="rosa" media />
     <nav v-for="g in larguras" :key="g.classe" :class="g.classe" :aria-label="g.rotulo">
       <NuxtLink
@@ -57,13 +70,19 @@ const larguras = [
   top: 0;
   z-index: 50;
   background: #fff;
-  box-shadow: 0 1px 0 rgba(3, 2, 3, 0.06);
+  box-shadow: 0 1px 0 rgba(2, 2, 3, 0.06);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas: 'marca botao' 'nav nav';
   align-items: center;
   /* O que a navbar perde de altura volta como margem: o conteúdo não pula. */
-  transition: margin-bottom 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+  transition:
+    margin-bottom 0.5s cubic-bezier(0.6, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.topo-site.escondida {
+  transform: translateY(-100%);
 }
 
 .topo-site.encolhida {
@@ -113,7 +132,7 @@ const larguras = [
   justify-content: space-between;
   gap: 8px;
   padding: 4px var(--lado);
-  border-top: 1px solid rgba(3, 2, 3, 0.12);
+  border-top: 1px solid rgba(2, 2, 3, 0.12);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -124,10 +143,10 @@ const larguras = [
   align-items: center;
   min-height: 44px;
   font-family: var(--serifa);
-  font-variation-settings: 'opsz' 18;
+  font-variation-settings: 'opsz' 6;
   font-weight: 500;
   font-size: clamp(13px, 3.85vw, 15px);
-  color: #030203;
+  color: #020203;
   text-decoration: none;
   transition: color 0.5s cubic-bezier(0.6, 0, 0.2, 1);
 }
@@ -143,7 +162,7 @@ const larguras = [
   bottom: 5px;
   height: 1.5px;
   pointer-events: none;
-  background-color: #a7075d;
+  background-color: #5e07a7;
   background-image: url('/design/grao-escuro.svg');
   clip-path: inset(0 50%);
   transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.2, 1);
@@ -151,7 +170,7 @@ const larguras = [
 
 .nv.ativo,
 .nv:focus-visible {
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 .nv.ativo .nv-l,
@@ -161,7 +180,7 @@ const larguras = [
 
 @media (hover: hover) {
   .nv:hover {
-    color: #a7075d;
+    color: #5e07a7;
   }
 
   .nv:hover .nv-l {
@@ -252,11 +271,16 @@ const larguras = [
 
 @media (prefers-reduced-motion: reduce) {
   .topo-site,
+  .topo-site.escondida,
   .marca :deep(svg),
   .direita .orcamento.orcamento,
   .nv,
   .nv-l {
     transition: none;
+  }
+
+  .topo-site.escondida {
+    transform: none;
   }
 }
 </style>

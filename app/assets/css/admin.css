@@ -1,16 +1,16 @@
 /* Painel no desenho do site: magenta, preto, Bodoni nos títulos, Manrope no texto, cantos redondos.
    Tudo preso em .painel: este arquivo continua carregado depois de voltar ao site. */
 html:has(.painel) {
-  background: #fbf7f9;
+  background: #f9f7fb;
 }
 
 .painel {
   min-height: 100vh;
-  background: #fbf7f9 url('/design/grao-claro.svg');
-  color: #030203;
+  background: #f9f7fb url('/design/grao-claro.svg');
+  color: #020203;
   font-family: 'Manrope', sans-serif;
   font-size: 16px;
-  --tinta: #030203;
+  --tinta: #020203;
   --curva: cubic-bezier(0.6, 0, 0.2, 1);
 }
 
@@ -26,7 +26,7 @@ html:has(.painel) {
 
 .painel-cartao {
   background: #fff;
-  border: 1px solid #ecd6e1;
+  border: 1px solid #e3d6ec;
   border-radius: 32px;
   padding: 22px;
 }
@@ -38,9 +38,9 @@ html:has(.painel) {
   gap: 6px;
   min-height: 46px;
   padding: 6px 24px;
-  border: 1px solid #a7075d;
+  border: 1px solid #5e07a7;
   border-radius: 999px;
-  background: #a7075d;
+  background: #5e07a7;
   color: #fff;
   font-size: 14px;
   font-weight: 700;
@@ -55,21 +55,21 @@ html:has(.painel) {
 
 .painel-botao--contorno {
   background: transparent;
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 @media (hover: hover) {
   .painel-botao:hover:not(:disabled) {
-    background: #030203;
-    border-color: #030203;
+    background: #020203;
+    border-color: #020203;
     color: #fff;
   }
 }
 
 .painel-botao:disabled {
-  border-color: #e3d9de;
-  background: #eee8eb;
-  color: #6d6168;
+  border-color: #dfd9e3;
+  background: #ece8ee;
+  color: #67616d;
   cursor: not-allowed;
 }
 
@@ -82,13 +82,13 @@ html:has(.painel) {
 }
 
 .painel .etiqueta--sim {
-  background: #fadbe6;
-  color: #7d0545;
+  background: #f2dbfa;
+  color: #47057d;
 }
 
 .painel .etiqueta--nao {
-  background: #eee8eb;
-  color: #4d4349;
+  background: #ece8ee;
+  color: #48434d;
 }
 
 /* Aviso de confirmação (fica fora de .painel) */
@@ -111,9 +111,9 @@ html:has(.painel) {
 .painel-alerta .swal2-actions button {
   min-height: 44px;
   padding: 6px 24px;
-  border: 1px solid #a7075d;
+  border: 1px solid #5e07a7;
   border-radius: 999px;
-  background: #a7075d;
+  background: #5e07a7;
   color: #fff;
   font-weight: 700;
   cursor: pointer;
@@ -125,11 +125,11 @@ html:has(.painel) {
 
 .painel-alerta .swal2-actions button.swal2-cancel {
   background: transparent;
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 .painel-alerta .swal2-actions button:hover {
-  background: #030203;
-  border-color: #030203;
+  background: #020203;
+  border-color: #020203;
   color: #fff;
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // No desenho do site: foto redonda e ramo de flores no magenta de um lado, formulário do outro.
 definePageMeta({ layout: false })
-useHead({ title: 'Clínica Arte Estética | Entrar', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
+useHead({ title: 'Clínica Aurora Estética | Entrar', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 
 const auth = useAuthStore()
 const demo = useRuntimeConfig().public.demoAdmin
@@ -51,10 +51,10 @@ async function entrar() {
     <main class="lado">
       <div class="miolo">
         <div class="topo-form">
-          <NuxtLink to="/" class="logo" aria-label="Clínica Arte Estética, ir para a página inicial"><SiteLogoEscrita /></NuxtLink>
+          <NuxtLink to="/" class="logo" aria-label="Clínica Aurora Estética, ir para a página inicial"><SiteLogoEscrita /></NuxtLink>
           <h1>Bom te ver <i>de novo</i></h1>
           <p v-if="demo">Demonstração: entre com qualquer e-mail e senha. Nada é salvo de verdade.</p>
-          <p v-else>Acesse o painel da Clínica Arte Estética.</p>
+          <p v-else>Acesse o painel da Clínica Aurora Estética.</p>
         </div>
 
         <form novalidate @submit.prevent="entrar">
@@ -108,11 +108,11 @@ async function entrar() {
 
 <style scoped>
 .entrada {
-  --rosa-forte: #a7075d;
+  --rosa-forte: #5e07a7;
   --curva: cubic-bezier(0.6, 0, 0.2, 1);
   --serif: 'Bodoni Moda', serif;
   font-family: 'Manrope', sans-serif;
-  color: #030203;
+  color: #020203;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-height: 100vh;
@@ -160,12 +160,10 @@ async function entrar() {
   height: auto;
 }
 
-.logo :deep(path[fill='#030203']) {
-  fill: #a7075d;
-}
-
-.logo :deep(path[fill='#B5AEB2']) {
-  fill: #f6bfd2;
+.logo {
+  --logo-marca: #5e07a7;
+  --logo-apoio: #b07ad6;
+  --logo-texto: #5e07a7;
 }
 
 h1 {
@@ -207,7 +205,7 @@ label {
 .caixa {
   display: flex;
   align-items: center;
-  border: 1px solid #030203;
+  border: 1px solid #020203;
   border-radius: 999px;
   background: #fff;
   transition: border-color 0.4s var(--curva), box-shadow 0.4s var(--curva);
@@ -308,8 +306,8 @@ input:focus-visible {
 
 @media (hover: hover) {
   .enviar:hover:not(:disabled) {
-    background: #030203;
-    border-color: #030203;
+    background: #020203;
+    border-color: #020203;
   }
 
   .voltar:hover {
@@ -332,7 +330,7 @@ input:focus-visible {
     justify-content: center;
     gap: 56px;
     padding: 48px;
-    background: #a7075d url('/design/grao-escuro.svg');
+    background: #5e07a7 url('/design/grao-escuro.svg');
     color: #fff;
   }
 
@@ -377,7 +375,7 @@ input:focus-visible {
 
   .frase i {
     display: block;
-    color: #f8c7d8;
+    color: #ebc7f8;
   }
 }
 

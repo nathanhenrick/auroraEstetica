@@ -3,19 +3,19 @@ import type { CategoriaGaleria, Empresa, Pergunta, Servico, TextosSite } from '~
 import { conteudoProcedimentos } from './procedimentos'
 
 export const empresaPadrao: Empresa = {
-  nome: 'Clínica Arte Estética',
+  nome: 'Clínica Aurora Estética',
   cnpj: null,
   telefone: '',
-  whatsapp: '44999313940',
-  instagram: 'dra.artemizia__harmonizacao',
+  whatsapp: '44900000000',
+  instagram: 'estetica.aurora.projeto',
   email: null,
-  endereco: 'Av. Dr. Luís Teixeira Mendes',
-  numero: '6188',
-  bairro: 'Zona IV',
-  cidade: 'Umuarama',
+  endereco: 'Rua das Flores',
+  numero: '123',
+  bairro: 'Centro',
+  cidade: 'Pérola',
   estado: 'PR',
   cep: '',
-  horario_atendimento: 'Segunda-feira: 08:00 às 18:00\nTerça a sexta: 08:00 às 19:00\nSábado: 08:00 às 14:00\nDomingo: fechado',
+  horario_atendimento: 'Segunda-feira: 09:00 às 18:00\nTerça a sexta: 09:00 às 19:00\nSábado: 09:00 às 13:00\nDomingo: fechado',
   maps_url: null,
   produtos_orcamento: ['Harmonização facial', 'Preenchimento', 'Rinomodelação', 'Botox', 'Bioestimulador de colágeno', 'Remoção de tatuagem', 'Fotodepilação', 'Cílios'],
   google_analytics_id: null,
@@ -62,7 +62,7 @@ export const perguntasPadrao: Pergunta[] = [
 /** Mostrado se a API estiver fora do ar. Os valores atuais ficam no painel. */
 export const textosPadrao: TextosSite = {
   hero_titulo: 'Naturalidade e segurança em cada detalhe',
-  hero_texto: 'Harmonização facial e estética em Umuarama há mais de 15 anos.',
+  hero_texto: 'Harmonização facial e estética em Pérola há 7 anos.',
   hero_foto_url: null,
   atendimento_foto_url: null,
   venha_foto_url: null,
@@ -72,19 +72,19 @@ export const textosPadrao: TextosSite = {
   instagram_foto_3_url: null,
   instagram_foto_4_url: null,
   instagram_foto_5_url: null,
-  sobre_titulo: 'Sobre a Clínica Arte Estética',
+  sobre_titulo: 'Sobre a Clínica Aurora Estética',
   sobre_descricao:
-    '<p>A Clínica Arte Estética trabalha com harmonização facial e procedimentos estéticos em Umuarama há mais de 15 anos.</p>',
+    '<p>A Clínica Aurora Estética trabalha com harmonização facial e procedimentos estéticos em Pérola há 7 anos.</p>',
   sobre_h1: 'Naturalidade <em>e Segurança</em>',
-  sobre_historia_titulo: 'Uma história de <em>mais de 15 anos</em>',
+  sobre_historia_titulo: 'Uma história de <em>7 anos</em>',
   sobre_historia_texto:
-    '<p>A Clínica Arte Estética atende em Umuarama, na Zona IV, com harmonização facial e procedimentos estéticos. São mais de 15 anos de trabalho, com naturalidade e segurança em cada detalhe.</p>',
+    '<p>A Clínica Aurora Estética atende em Pérola, no Centro, com harmonização facial e procedimentos estéticos. São 7 anos de trabalho, com naturalidade e segurança em cada detalhe.</p>',
   sobre_atende_titulo: 'Quem <em>atende</em>',
-  sobre_atende_nome: 'Dra. Artemizia',
+  sobre_atende_nome: 'Dra. Marina',
   quem_somos:
-    '<p>Harmonização facial, botox, preenchimentos, rinomodelação e bioestimulador de colágeno, em Umuarama. A conversa começa pelo WhatsApp e a indicação de cada procedimento é feita em avaliação.</p>',
+    '<p>Harmonização facial, botox, preenchimentos, rinomodelação e bioestimulador de colágeno, em Pérola. A conversa começa pelo WhatsApp e a indicação de cada procedimento é feita em avaliação.</p>',
   quem_somos_foto_url: null,
-  quem_somos_foto_alt: 'Clínica Arte Estética',
+  quem_somos_foto_alt: 'Clínica Aurora Estética',
   o_que_fazemos: [
     { titulo: 'Harmonização facial', texto: 'Procedimentos para o rosto, planejados após avaliação individual.' },
     { titulo: 'Preenchimento', texto: 'Preenchimento em áreas do rosto, conforme indicação.' },

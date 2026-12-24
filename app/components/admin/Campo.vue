@@ -110,7 +110,7 @@ textarea {
   width: 100%;
   min-height: 48px;
   padding: 10px 20px;
-  border: 1px solid #d6cdd5;
+  border: 1px solid #cfcdd6;
   border-radius: 999px;
   background: #fff;
   color: var(--tinta);
@@ -129,7 +129,7 @@ input:not([type='checkbox'], [type='file']):focus,
 select:focus,
 textarea:focus {
   border-color: var(--roxo);
-  box-shadow: 0 0 0 3px rgba(167, 7, 93, 0.18);
+  box-shadow: 0 0 0 3px rgba(94, 7, 167, 0.18);
 }
 
 [aria-invalid='true'] {

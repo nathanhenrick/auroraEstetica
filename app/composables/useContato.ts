@@ -1,6 +1,6 @@
 const httpSeguro = (url: string | null) => (url && /^https?:\/\//i.test(url) ? url : null)
 
-const MENSAGEM_PADRAO = 'Olá! Vim pelo site da Clínica Arte Estética e gostaria de pedir um orçamento.'
+const MENSAGEM_PADRAO = 'Olá! Vim pelo site da Clínica Aurora Estética e gostaria de pedir um orçamento.'
 
 /** Dados de contato já prontos para a tela. O que não veio da API fica null e a tela esconde. */
 export function useContato() {

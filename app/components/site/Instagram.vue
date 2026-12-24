@@ -176,7 +176,7 @@ h2 {
 .quadro {
   aspect-ratio: 4 / 5;
   pointer-events: none;
-  background: #2a1820;
+  background: #23182a;
 }
 
 .real {

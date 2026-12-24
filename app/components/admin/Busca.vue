@@ -17,7 +17,7 @@ const texto = defineModel<string>({ required: true })
   width: 100%;
   min-height: 46px;
   padding: 0 20px;
-  border: 1px solid #ecd6e1;
+  border: 1px solid #e3d6ec;
   border-radius: 999px;
   background: #fff;
   font-size: 14px;

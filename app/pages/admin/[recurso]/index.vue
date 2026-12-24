@@ -14,7 +14,7 @@ const recurso = RECURSOS[slug]!
 const { chamar } = useApiAdmin()
 const aviso = useAviso()
 
-useHead({ title: `Clínica Arte Estética | ${recurso.titulo}` })
+useHead({ title: `Clínica Aurora Estética | ${recurso.titulo}` })
 
 type Linha = Record<string, unknown>
 

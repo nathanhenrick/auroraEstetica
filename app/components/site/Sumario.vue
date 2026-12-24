@@ -91,7 +91,7 @@ h2 {
 }
 
 h2 i {
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 .cabeca {
@@ -106,7 +106,7 @@ h2 i {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid #030203;
+  border-bottom: 1px solid #020203;
 }
 
 .sm {
@@ -116,7 +116,7 @@ h2 i {
   gap: 16px;
   align-items: center;
   padding: 20px 0;
-  border-top: 1px solid #030203;
+  border-top: 1px solid #020203;
 }
 
 .num,
@@ -137,7 +137,7 @@ h2 i {
 h3 {
   font-size: clamp(22px, 6.9vw, 27px);
   line-height: 1.1;
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 h3.it {
@@ -184,7 +184,7 @@ h3 a::after {
 }
 
 .ver {
-  color: #a7075d;
+  color: #5e07a7;
   font-size: 16px;
 }
 
@@ -223,7 +223,7 @@ h3 a::after {
     gap: 12px;
     min-height: 118px;
     padding: 12px 16px;
-    color: #030203;
+    color: #020203;
     transition: color 0.5s cubic-bezier(0.6, 0, 0.2, 1);
   }
 
@@ -237,13 +237,13 @@ h3 a::after {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-color: rgba(241, 138, 172, 0.16);
+    background-color: rgba(216, 138, 241, 0.16);
     opacity: 0;
     transition: opacity 0.5s cubic-bezier(0.6, 0, 0.2, 1);
   }
 
   .sm.on {
-    color: #a7075d;
+    color: #5e07a7;
   }
 
   .sm.on::before {
@@ -269,7 +269,7 @@ h3 a::after {
     top: -1px;
     height: 2px;
     pointer-events: none;
-    background-color: #a7075d;
+    background-color: #5e07a7;
     background-image: url('/design/grao-escuro.svg');
     clip-path: inset(0 50%);
     transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.2, 1);
@@ -301,7 +301,7 @@ h3 a::after {
 
   .txt p {
     grid-column: 1;
-    color: #030203;
+    color: #020203;
   }
 
   .wa {
@@ -330,7 +330,7 @@ h3 a::after {
     width: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 1px solid #a7075d;
+    border: 1px solid #5e07a7;
     border-right-color: transparent;
     pointer-events: none;
     transition: rotate 0.65s cubic-bezier(0.6, 0, 0.2, 1);
@@ -347,7 +347,7 @@ h3 a::after {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #a7075d;
+    background: #5e07a7;
     color: #fff;
     font-style: italic;
     font-size: calc(38 * var(--u));

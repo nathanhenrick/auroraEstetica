@@ -13,7 +13,7 @@ export const CHAVE_USUARIO_DEMO = 'arteestetica_demo_usuario'
 function iniciais() {
   return {
     empresa: { ...empresaPadrao } as Registro,
-    textos: { ...textosPadrao, quem_somos_foto_alt: 'Clínica Arte Estética' } as Registro,
+    textos: { ...textosPadrao, quem_somos_foto_alt: 'Clínica Aurora Estética' } as Registro,
     listas: {
       servicos: structuredClone(servicosPadrao),
       perguntas: structuredClone(perguntasPadrao),

@@ -53,8 +53,8 @@ const mostrar = computed(
   padding: 3px;
   border-radius: 28px;
   background: #fff;
-  color: #030203;
-  box-shadow: 0 12px 40px rgba(3, 2, 3, 0.28);
+  color: #020203;
+  box-shadow: 0 12px 40px rgba(2, 2, 3, 0.28);
   will-change: translate;
   /* Sem escala na animação: redesenha tudo a cada quadro e trava. */
   transition: translate 0.45s cubic-bezier(0.6, 0, 0.2, 1);
@@ -67,7 +67,7 @@ const mostrar = computed(
   gap: 14px;
   padding: 12px 20px;
   border-radius: 25px;
-  background: #a7075d;
+  background: #5e07a7;
   color: #fff;
 }
 
@@ -84,7 +84,7 @@ h2 {
 }
 
 h2 i {
-  color: #f8c7d8;
+  color: #ebc7f8;
 }
 
 .corpo {
@@ -101,7 +101,7 @@ h2 i {
 }
 
 .corpo a {
-  color: #a7075d;
+  color: #5e07a7;
   text-underline-offset: 3px;
   text-decoration: underline;
 }
@@ -117,9 +117,9 @@ h2 i {
   flex: 1 1 0;
   min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid #a7075d;
+  border: 1px solid #5e07a7;
   border-radius: 999px;
-  background: #a7075d;
+  background: #5e07a7;
   color: #fff;
   font: inherit;
   font-size: 14px;
@@ -131,8 +131,8 @@ h2 i {
 
 @media (hover: hover) {
   .botoes button:hover {
-    background: #030203;
-    border-color: #030203;
+    background: #020203;
+    border-color: #020203;
   }
 }
 

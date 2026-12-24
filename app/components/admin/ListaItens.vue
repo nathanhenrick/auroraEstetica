@@ -118,7 +118,7 @@ input,
 textarea {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #d6cdd5;
+  border: 1px solid #cfcdd6;
   border-radius: 20px;
   background: #fff;
   color: var(--tinta);
@@ -132,7 +132,7 @@ textarea {
 input:focus,
 textarea:focus {
   border-color: var(--roxo);
-  box-shadow: 0 0 0 3px rgba(167, 7, 93, 0.18);
+  box-shadow: 0 0 0 3px rgba(94, 7, 167, 0.18);
 }
 
 .incluir {

@@ -3,7 +3,7 @@ import { CAMPOS_TEXTOS } from '~/utils/admin-recursos'
 import type { Valores } from '~/utils/formulario'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Clínica Arte Estética | Textos do site' })
+useHead({ title: 'Clínica Aurora Estética | Textos do site' })
 
 const { chamar } = useApiAdmin()
 const aviso = useAviso()

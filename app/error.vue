@@ -7,7 +7,7 @@ const naoEncontrada = computed(() => (props.error.status || 500) === 404)
 const titulo = computed(() => (naoEncontrada.value ? 'Página não encontrada' : 'Não deu para abrir essa página'))
 const texto = computed(() => (naoEncontrada.value ? 'A página que você abriu não existe.' : 'Tente de novo em instantes.'))
 
-useHead({ title: () => `Clínica Arte Estética | ${titulo.value}` })
+useHead({ title: () => `Clínica Aurora Estética | ${titulo.value}` })
 </script>
 
 <template>

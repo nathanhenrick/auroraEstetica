@@ -69,11 +69,11 @@ ul {
   padding: 28px;
   border-radius: 32px;
   background: #fff;
-  color: #030203;
+  color: #020203;
 }
 
 .estrelas {
-  color: #a7075d;
+  color: #5e07a7;
   letter-spacing: 0.14em;
 }
 
@@ -88,7 +88,7 @@ blockquote {
   margin-top: auto;
   font-size: 22px;
   font-style: italic;
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 @media (min-width: 800px) {

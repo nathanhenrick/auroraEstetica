@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'Clínica Arte Estética | Integrações' })
+useHead({ title: 'Clínica Aurora Estética | Integrações' })
 
 interface Resumo {
   usuarios: number
@@ -182,7 +182,7 @@ h3 {
 }
 
 h2 i {
-  color: #a7075d;
+  color: #5e07a7;
 }
 
 h4 {
@@ -200,7 +200,7 @@ ol {
 }
 
 ol a {
-  color: #a7075d;
+  color: #5e07a7;
   font-weight: 600;
   text-decoration: underline;
 }
@@ -223,20 +223,20 @@ input {
   min-width: 0;
   min-height: 46px;
   padding: 10px 20px;
-  border: 1px solid #d6cdd5;
+  border: 1px solid #cfcdd6;
   border-radius: 999px;
   background: #fff;
   font-size: 15px;
 }
 
 input:focus {
-  border-color: #a7075d;
+  border-color: #5e07a7;
 }
 
 .falta {
   padding: 12px 18px;
   border-radius: 20px;
-  background: #fdf2f6;
+  background: #faf2fd;
   font-size: 14px;
 }
 
@@ -253,7 +253,7 @@ dl {
 
 dl > div {
   padding: 12px 16px;
-  border: 1px solid #ecd6e1;
+  border: 1px solid #e3d6ec;
   border-radius: 20px;
 }
 
@@ -264,7 +264,7 @@ dt {
 
 dd {
   margin: 0;
-  color: #a7075d;
+  color: #5e07a7;
   font-family: 'Bodoni Moda', serif;
   font-size: 32px;
   font-style: italic;
@@ -289,7 +289,7 @@ ul li {
   justify-content: space-between;
   gap: 12px;
   padding: 8px 0;
-  border-bottom: 1px solid #f1e4ea;
+  border-bottom: 1px solid #ece4f1;
   font-size: 14px;
 }
 

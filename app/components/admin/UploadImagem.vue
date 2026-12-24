@@ -91,7 +91,7 @@ img {
   padding: 20px 16px;
   border: 1px dashed var(--linha-forte);
   border-radius: 24px;
-  background: #fbf9fb;
+  background: #f9f9fb;
   color: var(--suave);
   font-size: 14px;
   text-align: center;

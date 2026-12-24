@@ -12,13 +12,21 @@ const props = withDefaults(
   }>(),
   { src: null, posicao: '50% 50%', marca: true, sizes: '100vw md:600px', prioridade: false },
 )
+
+// O fundo cinza só existe enquanto a foto carrega: atrás de um recorte redondo ele vaza como uma bordinha clara.
+const caixa = ref<HTMLElement | null>(null)
+const carregada = ref(false)
+onMounted(() => {
+  if (caixa.value?.querySelector('img')?.complete) carregada.value = true
+})
 </script>
 
 <template>
-  <div class="foto">
+  <div ref="caixa" class="foto" :class="{ carregada }">
     <NuxtImg
       :src="props.src || ilustrativa"
       :alt="alt"
+      @load="carregada = true"
       :sizes="sizes"
       format="webp"
       :loading="prioridade ? 'eager' : 'lazy'"
@@ -32,7 +40,11 @@ const props = withDefaults(
 .foto {
   position: relative;
   overflow: hidden;
-  background: #ebdce4;
+  background: #e4dceb;
+}
+
+.foto.carregada {
+  background: transparent;
 }
 
 img {
