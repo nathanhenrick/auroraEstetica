@@ -20,7 +20,7 @@ const mostrar = computed(
             O site usa cookies necessários para funcionar. O mapa do Google e a contagem de visitas (Google Analytics) só funcionam se você aceitar. <NuxtLink to="/privacidade" @click="aberto = false">Política de privacidade</NuxtLink>
           </p>
           <div class="botoes">
-            <button type="button" @click="recusar">Só os necessários</button>
+            <button type="button" class="discreto" @click="recusar">Só os necessários</button>
             <button type="button" @click="aceitar">Aceitar</button>
           </div>
         </div>
@@ -112,9 +112,9 @@ h2 i {
   margin-top: 12px;
 }
 
-/* Aceitar e recusar com o mesmo tamanho e destaque: a LGPD pede escolha livre. */
+/* Aceitar em destaque; recusar mais discreto, mas visível e a um clique: a LGPD pede escolha livre. */
 .botoes button {
-  flex: 1 1 0;
+  flex: 2 1 0;
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid #5e07a7;
@@ -133,6 +133,24 @@ h2 i {
   .botoes button:hover {
     background: #020203;
     border-color: #020203;
+  }
+}
+
+.botoes .discreto {
+  flex-grow: 1;
+  border-color: transparent;
+  background: transparent;
+  color: #4a4350;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .botoes .discreto:hover {
+    background: #f3ebfa;
+    border-color: transparent;
+    color: #020203;
   }
 }
 
