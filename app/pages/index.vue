@@ -109,10 +109,10 @@ h1 { font-size: clamp(34px, 11vw, 56px); line-height: 1.06; }
   .chamada-hero p { max-width: 440px; font-size: 18px; }
   .chamada-hero .cidade { display: block; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.04em; }
 
-  .quinze { min-height: calc(780 * var(--u)); padding: 0; }
+  .quinze { display: flex; flex-direction: column; justify-content: center; min-height: calc(660 * var(--u)); padding: 0; }
   .quinze .num { right: calc(150 * var(--u)); top: calc(-70 * var(--u)); font-size: calc(760 * var(--u)); }
   .quinze .img { position: absolute; left: var(--lado); top: 0; width: calc(410 * var(--u)); height: calc(610 * var(--u)); }
-  .quinze .txt { margin-left: calc(540 * var(--u)); padding: calc(170 * var(--u)) var(--lado) 80px 0; gap: 34px; }
+  .quinze .txt { margin-left: calc(540 * var(--u)); padding: calc(56 * var(--u)) var(--lado) calc(56 * var(--u)) 0; gap: calc(34 * var(--u)); }
   .quinze h2 { font-size: calc(82 * var(--u)); line-height: 1.04; }
   .quinze p { max-width: 480px; font-size: 18px; line-height: 1.65; }
 
