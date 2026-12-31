@@ -1,6 +1,6 @@
-# Clínica Arte Estética — site e painel
+# Aurora Estética — site e painel
 
-Site público da clínica e painel administrativo em `/admin`. Nuxt 4. Os dados vêm da API Laravel em `../backendArteEstetica`.
+Site público da clínica e painel administrativo em `/admin`. Nuxt 4. Os dados vêm da API Laravel em `../backendAuroraEstetica`.
 
 ## Instalar e rodar
 
