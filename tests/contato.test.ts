@@ -12,9 +12,12 @@ const com = (campos: Record<string, string | null>) => {
   return useContato()
 }
 
+// todo link leva uma mensagem; aqui interessa só o número
+const semMensagem = (link: string | null) => link?.split('?')[0] ?? null
+
 describe('WhatsApp', () => {
   it('sem API, usa o WhatsApp da clínica', () => {
-    expect(com({}).whatsapp()).toBe('https://wa.me/5544900000000')
+    expect(semMensagem(com({}).whatsapp())).toBe('https://wa.me/5544900000000')
   })
 
   it.each([
@@ -27,7 +30,7 @@ describe('WhatsApp', () => {
     ['a confirmar', null],
     ['99999-1234', null],
   ])('%s', (digitado, esperado) => {
-    expect(com({ whatsapp: digitado }).whatsapp()).toBe(esperado)
+    expect(semMensagem(com({ whatsapp: digitado }).whatsapp())).toBe(esperado)
   })
 
   it('codifica a mensagem, inclusive acento, & e #', () => {
@@ -40,7 +43,7 @@ describe('WhatsApp', () => {
     ['044 99999-1234', 'https://wa.me/5544999991234'],
     ['044 99999-9999', 'https://wa.me/5544999999999'],
   ])('DDD digitado com zero à frente: %s', (digitado, esperado) => {
-    expect(com({ whatsapp: digitado }).whatsapp()).toBe(esperado)
+    expect(semMensagem(com({ whatsapp: digitado }).whatsapp())).toBe(esperado)
   })
 })
 
